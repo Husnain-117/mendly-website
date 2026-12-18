@@ -14,9 +14,7 @@
 }
 
 @layer base {
-  html,
   body {
-    overflow-x: hidden;
     background-color: var(--color-mendly-cream);
     color: var(--color-mendly-ink);
     font-family: var(--font-sans);
@@ -28,34 +26,107 @@
   }
 }
 
-/* 3D Perspective & Card Lift Animations */
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.hover-3d {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-  transform-style: preserve-3d;
-}
-
-.hover-3d:hover {
-  transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
-  box-shadow: 0 18px 35px -12px rgba(20, 54, 40, 0.16);
-}
-
-@keyframes float3d {
+/* Automatic 3D Forward-Back & Tilt Motion (No Hover Needed) */
+@keyframes autoCard3D {
   0%, 100% {
-    transform: translateY(0px) rotateX(2deg) rotateY(-3deg);
+    transform: perspective(1000px) translateY(0px) translateZ(0px) rotateX(0deg) rotateY(0deg);
   }
   50% {
-    transform: translateY(-10px) rotateX(-2deg) rotateY(3deg);
+    transform: perspective(1000px) translateY(-7px) translateZ(18px) rotateX(2.5deg) rotateY(-2deg);
+    box-shadow: 0 18px 34px -14px rgba(20, 54, 40, 0.16);
   }
 }
 
-.animate-float-3d {
-  animation: float3d 6s ease-in-out infinite;
+@keyframes autoHeroTilt3D {
+  0%, 100% {
+    transform: perspective(1100px) rotateX(2deg) rotateY(-6deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(1100px) rotateX(-3deg) rotateY(6deg) translateY(-10px);
+  }
+}
+
+@keyframes autoFloatLayer {
+  0%, 100% {
+    transform: translateZ(45px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(75px) translateY(-8px);
+  }
+}
+
+@keyframes autoPillWave {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  animation: autoCard3D 5.5s ease-in-out infinite;
+}
+
+.card-3d:nth-child(2n) {
+  animation-delay: 0.9s;
+}
+
+.card-3d:nth-child(3n) {
+  animation-delay: 1.8s;
+}
+
+.hero-3d-auto {
+  transform-style: preserve-3d;
+  animation: autoHeroTilt3D 7s ease-in-out infinite;
+}
+
+.hero-layer-auto {
+  animation: autoFloatLayer 4.5s ease-in-out infinite;
+}
+
+.pill-wave-auto {
+  animation: autoPillWave 3.6s ease-in-out infinite;
+}
+/* Voyc-Style Continuous Marquee & Orbit Animations */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+}
+
+.animate-orbit {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 28s linear infinite;
 }

@@ -65,7 +65,7 @@ export default function ServicesPage() {
               <Link
                 key={srv.slug}
                 href={`/services/${srv.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-mendly-green/15 bg-white p-6 transition hover:border-mendly-green"
+                className="group flex flex-col justify-between card-3d rounded-2xl border border-mendly-green/15 bg-white p-6 transition hover:border-mendly-green"
               >
                 <div>
                   <span className="text-xs font-bold text-mendly-gold">

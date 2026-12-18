@@ -45,7 +45,7 @@ export default function BookDemoPage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           {/* Left Column */}
           <div className="space-y-6">
-            <div className="rounded-2xl border border-mendly-green/15 bg-white p-6">
+            <div className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6">
               <div className="flex items-center gap-2 text-mendly-green">
                 <Calendar className="h-5 w-5 text-mendly-gold" />
                 <h2 className="font-serif text-2xl font-bold">
@@ -123,7 +123,7 @@ export default function BookDemoPage() {
           </div>
 
           {/* Right Column: Short Inquiry Form */}
-          <div className="rounded-2xl border border-mendly-green/15 bg-white p-8">
+          <div className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-8">
             {submitted ? (
               <div className="py-12 text-center">
                 <CheckCircle2 className="mx-auto h-12 w-12 text-mendly-green" />

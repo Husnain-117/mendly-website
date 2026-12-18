@@ -64,7 +64,7 @@ export default function HomePage() {
             {PROBLEMS.map((item) => (
               <div
                 key={item.problem}
-                className="rounded-2xl border border-mendly-green/10 bg-white p-6 shadow-xs"
+                className="card-3d rounded-2xl border border-mendly-green/10 bg-white p-6 shadow-xs"
               >
                 <AlertCircle className="h-5 w-5 text-mendly-gold" />
                 <h3 className="mt-3 font-serif text-xl font-semibold">
@@ -112,7 +112,7 @@ export default function HomePage() {
             {PRODUCTS.map((p) => (
               <div
                 key={p.id}
-                className="rounded-2xl border border-mendly-green/10 bg-white p-6"
+                className="card-3d rounded-2xl border border-mendly-green/10 bg-white p-6"
               >
                 <span className="rounded-md bg-mendly-mint px-2.5 py-1 text-xs font-semibold text-mendly-green">
                   {p.tag}
@@ -140,7 +140,7 @@ export default function HomePage() {
             {HOW_IT_WORKS_STEPS.map((s) => (
               <div
                 key={s.step}
-                className="rounded-2xl border border-mendly-green/15 bg-white p-6"
+                className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
               >
                 <span className="font-serif text-2xl font-bold text-mendly-gold">
                   {s.step}
@@ -206,7 +206,7 @@ export default function HomePage() {
             {AUDIENCES.map((a) => (
               <div
                 key={a.role}
-                className="rounded-2xl border border-mendly-green/10 bg-white p-6"
+                className="card-3d rounded-2xl border border-mendly-green/10 bg-white p-6"
               >
                 <h3 className="font-serif text-xl font-bold">{a.role}</h3>
                 <p className="mt-2 text-sm text-mendly-muted">{a.fit}</p>

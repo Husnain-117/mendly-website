@@ -50,7 +50,7 @@ export default function HowItWorksPage() {
             {HOW_IT_WORKS_STEPS.map((s) => (
               <div
                 key={s.step}
-                className="rounded-2xl border border-mendly-green/15 bg-white p-6"
+                className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-serif text-2xl font-bold text-mendly-gold">
@@ -90,7 +90,7 @@ export default function HowItWorksPage() {
             Before vs. After Mendly
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-mendly-green/15 bg-white p-6">
+            <div className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6">
               <h3 className="font-serif text-xl font-bold">Old Outbound</h3>
               <ul className="mt-4 space-y-2 text-sm text-mendly-muted">
                 <li>• Scraping huge lists with random job titles</li>

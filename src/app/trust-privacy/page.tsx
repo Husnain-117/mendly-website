@@ -23,7 +23,7 @@ export default function TrustPrivacyPage() {
 
       <section className="py-16">
         <div className="mx-auto max-w-4xl space-y-8 px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-mendly-green/15 bg-white p-6">
+          <div className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6">
             <h2 className="font-serif text-2xl font-bold">
               How Mendly Handles Data & Keeps Humans in Control
             </h2>
@@ -35,7 +35,7 @@ export default function TrustPrivacyPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-mendly-green/15 bg-white p-6">
+          <div className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6">
             <h2 className="font-serif text-2xl font-bold">
               Privacy Policy Overview
             </h2>
@@ -47,7 +47,7 @@ export default function TrustPrivacyPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-mendly-green/15 bg-white p-6">
+          <div className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6">
             <h2 className="font-serif text-2xl font-bold">
               Terms of Service Overview
             </h2>

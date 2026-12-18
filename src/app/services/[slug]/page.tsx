@@ -36,7 +36,7 @@ export default async function ServiceDetailPage({
         <p className="mt-4 text-lg text-mendly-muted">{service.shortDesc}</p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-mendly-green/15 bg-white p-6">
+          <div className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6">
             <h2 className="font-serif text-xl font-bold">The Problem</h2>
             <p className="mt-2 text-sm leading-relaxed text-mendly-muted">
               {service.problem}
@@ -50,7 +50,7 @@ export default async function ServiceDetailPage({
           </div>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-mendly-green/15 bg-white p-6">
+        <div className="mt-8 card-3d rounded-2xl border border-mendly-green/15 bg-white p-6">
           <h2 className="font-serif text-2xl font-bold">Included Deliverables</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {service.deliverables.map((item) => (

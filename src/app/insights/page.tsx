@@ -55,32 +55,38 @@ export default function InsightsPage() {
           <h1 className="mt-3 max-w-3xl font-serif text-4xl font-bold md:text-5xl">
             Practical playbooks for research-led growth & AI workflows.
           </h1>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActive(cat)}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
-                  active === cat
-                    ? "bg-mendly-green text-white"
-                    : "bg-white text-mendly-ink hover:bg-mendly-mint"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+
+          {/* 4 Auto-Moving Options */}
+          <div className="mt-8 inline-flex flex-wrap gap-3">
+            {CATEGORIES.map((cat, idx) => {
+              const isActive = active === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActive(cat)}
+                  style={{ animationDelay: `${idx * 0.35}s` }}
+                  className={`pill-wave-auto rounded-xl px-4 py-2.5 text-sm font-medium shadow-xs transition-colors ${
+                    isActive
+                      ? "bg-mendly-green text-white shadow-md"
+                      : "bg-white text-mendly-ink hover:bg-mendly-mint hover:text-mendly-green"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-2">
+          <div key={active} className="grid gap-6 md:grid-cols-2">
             {filtered.map((art) => (
               <article
                 key={art.title}
-                className="rounded-2xl border border-mendly-green/15 bg-white p-6"
+                className="card-3d card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="rounded bg-mendly-mint px-2.5 py-1 font-semibold text-mendly-green">
@@ -96,7 +102,7 @@ export default function InsightsPage() {
             ))}
           </div>
 
-          <div className="mt-14 rounded-2xl bg-mendly-mint p-8">
+          <div className="card-3d mt-14 rounded-2xl bg-mendly-mint p-8">
             <p className="text-xs font-bold uppercase text-mendly-green">
               Start Here — Evergreen Step-by-Step Guide
             </p>

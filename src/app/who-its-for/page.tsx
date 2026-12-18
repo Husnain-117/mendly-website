@@ -39,7 +39,7 @@ export default function WhoItsForPage() {
             {AUDIENCES.map((a) => (
               <div
                 key={a.role}
-                className="flex flex-col justify-between rounded-2xl border border-mendly-green/15 bg-white p-6"
+                className="flex flex-col justify-between card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
               >
                 <div>
                   <h3 className="font-serif text-2xl font-bold">{a.role}</h3>

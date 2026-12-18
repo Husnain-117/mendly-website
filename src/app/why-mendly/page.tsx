@@ -38,7 +38,7 @@ export default function WhyMendlyPage() {
             {DIFFERENTIATORS.map((d, i) => (
               <div
                 key={d.title}
-                className="rounded-2xl border border-mendly-green/15 bg-white p-6"
+                className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
               >
                 <span className="text-xs font-bold text-mendly-gold">
                   0{i + 1}

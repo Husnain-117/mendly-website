@@ -35,7 +35,7 @@ export default function ProblemsPage() {
           {PROBLEMS.map((item, idx) => (
             <div
               key={item.problem}
-              className="grid gap-6 rounded-2xl border border-mendly-green/15 bg-white p-6 md:grid-cols-3"
+              className="grid gap-6 card-3d rounded-2xl border border-mendly-green/15 bg-white p-6 md:grid-cols-3"
             >
               <div>
                 <span className="text-xs font-bold text-mendly-gold">

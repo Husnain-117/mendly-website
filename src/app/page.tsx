@@ -1,6 +1,12 @@
-import Hero3DVisual from "@/components/ui/Hero3DVisual";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
+import { ArrowRight, AlertCircle } from "lucide-react";
+import Hero3DVisual from "@/components/ui/Hero3DVisual";
+import {
+  MarqueeStrip,
+  StickyWorkflowSection,
+  StickyStackHubs,
+  AutoSliderCarousel,
+} from "@/components/sections/VoycStyleShowcase";
 import {
   PRIMARY_CTA,
   SECONDARY_CTA,
@@ -9,13 +15,12 @@ import {
   PRODUCTS,
   HOW_IT_WORKS_STEPS,
   AUDIENCES,
-  DIFFERENTIATORS,
 } from "@/data/mendly";
 
 export default function HomePage() {
   return (
     <div>
-      {/* 1. Hero Section */}
+      {/* 1. Hero Section + 3D Visual */}
       <section className="overflow-hidden border-b border-mendly-green/10 bg-mendly-cream py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
@@ -48,10 +53,12 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Interactive 3D Visual */}
           <Hero3DVisual />
         </div>
       </section>
+
+      {/* Auto-Scrolling Marquee Strip */}
+      <MarqueeStrip />
 
       {/* 2. Problems Mendly Solves */}
       <section className="py-20">
@@ -68,7 +75,7 @@ export default function HomePage() {
             {PROBLEMS.map((item) => (
               <div
                 key={item.problem}
-                className="rounded-2xl border border-mendly-green/10 bg-white p-6 shadow-xs"
+                className="card-3d rounded-2xl border border-mendly-green/10 bg-white p-6 shadow-xs"
               >
                 <AlertCircle className="h-5 w-5 text-mendly-gold" />
                 <h3 className="mt-3 font-serif text-xl font-semibold">
@@ -83,6 +90,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Voyc-Style Sticky Split-Scroll Workflow */}
+      <StickyWorkflowSection />
 
       {/* 3. Core Offerings */}
       <section className="bg-mendly-mint/60 py-20">
@@ -116,7 +126,7 @@ export default function HomePage() {
             {PRODUCTS.map((p) => (
               <div
                 key={p.id}
-                className="rounded-2xl border border-mendly-green/10 bg-white p-6"
+                className="card-3d rounded-2xl border border-mendly-green/10 bg-white p-6"
               >
                 <span className="rounded-md bg-mendly-mint px-2.5 py-1 text-xs font-semibold text-mendly-green">
                   {p.tag}
@@ -131,6 +141,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Voyc-Style Sticky Stacking Hub Bands */}
+      <StickyStackHubs />
+
       {/* 4. How It Works */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -144,7 +157,7 @@ export default function HomePage() {
             {HOW_IT_WORKS_STEPS.map((s) => (
               <div
                 key={s.step}
-                className="rounded-2xl border border-mendly-green/15 bg-white p-6"
+                className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
               >
                 <span className="font-serif text-2xl font-bold text-mendly-gold">
                   {s.step}
@@ -180,7 +193,7 @@ export default function HomePage() {
               <Link
                 key={srv.slug}
                 href={`/services/${srv.slug}`}
-                className="group rounded-xl border border-mendly-green/15 bg-mendly-cream p-5 transition hover:border-mendly-green"
+                className="card-3d group rounded-xl border border-mendly-green/15 bg-mendly-cream p-5 transition hover:border-mendly-green"
               >
                 <span className="text-xs font-bold text-mendly-gold">
                   {srv.number}
@@ -210,7 +223,7 @@ export default function HomePage() {
             {AUDIENCES.map((a) => (
               <div
                 key={a.role}
-                className="rounded-2xl border border-mendly-green/10 bg-white p-6"
+                className="card-3d rounded-2xl border border-mendly-green/10 bg-white p-6"
               >
                 <h3 className="font-serif text-xl font-bold">{a.role}</h3>
                 <p className="mt-2 text-sm text-mendly-muted">{a.fit}</p>
@@ -220,36 +233,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. What Makes Mendly Different (5 Principles) */}
-      <section className="bg-mendly-mint py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
-            What Makes Mendly Different
-          </p>
-          <h2 className="mt-2 font-serif text-3xl font-bold md:text-4xl">
-            5 Core Principles Behind Every Workflow
-          </h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-5">
-            {DIFFERENTIATORS.map((d, i) => (
-              <div
-                key={d.title}
-                className="rounded-xl border border-mendly-green/10 bg-white p-5"
-              >
-                <CheckCircle2 className="h-5 w-5 text-mendly-green" />
-                <p className="mt-2 text-xs font-bold text-mendly-gold">
-                  0{i + 1}
-                </p>
-                <h3 className="mt-1 font-serif text-lg font-semibold">
-                  {d.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-mendly-muted">
-                  {d.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 7. What Makes Mendly Different (Auto-Sliding Voyc-Style Carousel) */}
+      <AutoSliderCarousel />
     </div>
   );
 }

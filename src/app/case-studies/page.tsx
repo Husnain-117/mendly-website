@@ -62,7 +62,7 @@ export default function CaseStudiesPage() {
             {SAMPLE_WORKFLOWS.map((w) => (
               <div
                 key={w.title}
-                className="rounded-2xl border border-mendly-green/15 bg-white p-6"
+                className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
               >
                 <p className="text-xs font-bold uppercase text-mendly-gold">
                   {w.context}

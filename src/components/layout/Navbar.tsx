@@ -130,8 +130,14 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* Desktop Primary CTA */}
+        {/* Desktop Login + Primary CTA */}
         <div className="hidden items-center gap-3 lg:flex">
+          <Link
+            href="/login"
+            className="rounded-lg border border-mendly-green/25 bg-white px-4 py-2.5 text-sm font-semibold text-mendly-green transition hover:bg-mendly-mint"
+          >
+            Log in
+          </Link>
           <Link
             href={PRIMARY_CTA.href}
             className="inline-flex items-center gap-2 rounded-lg bg-mendly-green px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-mendly-green-dark"
@@ -179,14 +185,24 @@ export default function Navbar() {
                 </div>
               </div>
             ))}
-            <Link
-              href={PRIMARY_CTA.href}
-              onClick={() => setMobileOpen(false)}
-              className="mt-1 flex items-center justify-center gap-2 rounded-lg bg-mendly-green px-5 py-3 text-sm font-semibold text-white transition hover:bg-mendly-green-dark"
-            >
-              {PRIMARY_CTA.label}
-              <ArrowRight className="h-4 w-4 text-mendly-gold" />
-            </Link>
+
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <Link
+                href="/login"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center rounded-lg border border-mendly-green/25 bg-white px-4 py-3 text-sm font-semibold text-mendly-green transition hover:bg-mendly-mint"
+              >
+                Log in
+              </Link>
+              <Link
+                href={PRIMARY_CTA.href}
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center gap-1.5 rounded-lg bg-mendly-green px-4 py-3 text-sm font-semibold text-white transition hover:bg-mendly-green-dark"
+              >
+                {PRIMARY_CTA.label}
+                <ArrowRight className="h-4 w-4 text-mendly-gold" />
+              </Link>
+            </div>
           </div>
         </div>
       )}

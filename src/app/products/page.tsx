@@ -61,7 +61,7 @@ export default function ProductsPage() {
             {PRODUCTS.map((product) => (
               <div
                 key={product.id}
-                className="flex flex-col justify-between rounded-2xl border border-mendly-green/15 bg-white p-6"
+                className="flex flex-col justify-between card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
               >
                 <div>
                   <span className="rounded-md bg-mendly-mint px-2.5 py-1 text-xs font-semibold text-mendly-green">
@@ -131,7 +131,7 @@ export default function ProductsPage() {
             {PRICING_PLANS.map((plan) => (
               <div
                 key={plan.name}
-                className={`flex flex-col justify-between rounded-2xl border p-6 ${
+                className={`flex flex-col justify-between card-3d rounded-2xl border p-6 ${
                   plan.popular
                     ? "border-mendly-green bg-mendly-green text-white"
                     : "border-mendly-green/15 bg-white"
