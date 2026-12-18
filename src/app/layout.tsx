@@ -1,3 +1,4 @@
+import FirstTimeLoader from "@/components/ui/FirstTimeLoader";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
@@ -30,6 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plusJakarta.variable} ${sourceSerif.variable}`}>
       <body className="antialiased">
+        <FirstTimeLoader />
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <FinalCTA />

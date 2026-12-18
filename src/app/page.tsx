@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, AlertCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Hero3DVisual from "@/components/ui/Hero3DVisual";
+import ProblemsSlideshow from "@/components/sections/ProblemsSlideshow";
 import {
   MarqueeStrip,
   StickyWorkflowSection,
@@ -10,7 +11,6 @@ import {
 import {
   PRIMARY_CTA,
   SECONDARY_CTA,
-  PROBLEMS,
   CORE_SERVICES,
   PRODUCTS,
   HOW_IT_WORKS_STEPS,
@@ -24,8 +24,7 @@ export default function HomePage() {
       <section className="overflow-hidden border-b border-mendly-green/10 bg-mendly-cream py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            
-            <h1 className="mt-5 font-serif text-4xl font-bold leading-tight text-mendly-green sm:text-5xl md:text-6xl">
+            <h1 className="font-serif text-4xl font-bold leading-tight text-mendly-green sm:text-5xl md:text-6xl">
               We find your biggest bottleneck and mend it with AI.
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-mendly-muted md:text-xl">
@@ -58,36 +57,8 @@ export default function HomePage() {
       {/* Auto-Scrolling Marquee Strip */}
       <MarqueeStrip />
 
-      {/* 2. Problems Mendly Solves */}
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
-              Problems Mendly Solves
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold md:text-4xl">
-              Most outbound fails before the first message is sent.
-            </h2>
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {PROBLEMS.map((item) => (
-              <div
-                key={item.problem}
-                className="card-3d rounded-2xl border border-mendly-green/10 bg-white p-6 shadow-xs"
-              >
-                <AlertCircle className="h-5 w-5 text-mendly-gold" />
-                <h3 className="mt-3 font-serif text-xl font-semibold">
-                  {item.problem}
-                </h3>
-                <p className="mt-2 text-sm text-mendly-muted">{item.cost}</p>
-                <p className="mt-4 border-t border-mendly-green/10 pt-3 text-sm font-medium text-mendly-green">
-                  Fix: {item.solution}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 2. Problems Mendly Solves (Smooth & Fast Slideshow) */}
+      <ProblemsSlideshow />
 
       {/* Voyc-Style Sticky Split-Scroll Workflow */}
       <StickyWorkflowSection />

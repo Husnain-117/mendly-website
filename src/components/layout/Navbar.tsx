@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
@@ -47,34 +48,23 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-mendly-green/10 bg-mendly-cream/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Mendly SVG Logo */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        {/* Mendly Real Logo */}
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-2.5 rounded-lg px-1.5 py-1 transition hover:bg-mendly-mint/60"
+          className="flex items-center rounded-lg py-0.5 transition hover:opacity-85"
         >
-          <svg
-            width="34"
-            height="34"
-            viewBox="0 0 36 36"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <rect width="36" height="36" rx="8" fill="#143628" />
-            <path
-              d="M9 25V11L18 19L27 11V25"
-              stroke="#F7F5EE"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+          <div className="h-10 w-32 overflow-hidden">
+            <Image
+              src="/logo.jpg"
+              alt="Mendly"
+              width={128}
+              height={128}
+              className="h-full w-full object-cover object-center mix-blend-multiply"
+              priority
             />
-            <circle cx="18" cy="25" r="2.2" fill="#D9A438" />
-          </svg>
-          <span className="font-serif text-2xl font-bold tracking-tight text-mendly-green">
-            MENDLY
-          </span>
+          </div>
         </Link>
 
         {/* Desktop Nav */}
