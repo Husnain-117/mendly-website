@@ -24,9 +24,7 @@ export default function HomePage() {
       <section className="overflow-hidden border-b border-mendly-green/10 bg-mendly-cream py-16 md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <span className="inline-block rounded-full bg-mendly-mint px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-mendly-green">
-              Research-First Outbound • Saudi Arabia, UAE, Middle East & UK
-            </span>
+            
             <h1 className="mt-5 font-serif text-4xl font-bold leading-tight text-mendly-green sm:text-5xl md:text-6xl">
               We find your biggest bottleneck and mend it with AI.
             </h1>

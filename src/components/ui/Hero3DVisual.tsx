@@ -47,7 +47,7 @@ export default function Hero3DVisual() {
         </div>
 
         {/* Auto-Floating Top Right 3D Badge */}
-        <div className="hero-layer-auto absolute -right-3 -top-5 rounded-xl border border-mendly-gold/40 bg-mendly-green px-4 py-3 text-white shadow-xl">
+        <div className="hero-layer-auto absolute right-2 sm:-right-3 -top-5 rounded-xl border border-mendly-gold/40 bg-mendly-green px-4 py-3 text-white shadow-xl">
           <div className="flex items-center gap-2">
             <TrendingUp className="h-4 w-4 text-mendly-gold" />
             <span className="text-xs font-semibold text-mendly-gold">
@@ -61,7 +61,7 @@ export default function Hero3DVisual() {
 
         {/* Auto-Floating Bottom Left 3D Pill */}
         <div
-          className="hero-layer-auto absolute -bottom-9 -left-4 flex items-center gap-2.5 rounded-xl border border-mendly-green/15 bg-mendly-mint px-4 py-3 shadow-xl"
+          className="hero-layer-auto absolute -bottom-9 right-2 sm:-right-3 flex items-center gap-2.5 rounded-xl border border-mendly-green/15 bg-mendly-mint px-4 py-3 shadow-xl"
           style={{ animationDelay: "1.2s" }}
         >
           <UserCheck className="h-5 w-5 text-mendly-green" />
