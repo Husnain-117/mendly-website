@@ -18,11 +18,48 @@ const DEMO_FAQS = [
 
 export default function BookDemoPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [selectedDay, setSelectedDay] = useState("Tomorrow, 11:00 AM");
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("Founder / Executive");
+  const [bottleneck, setBottleneck] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/demos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          role,
+          preferredSlot: selectedDay,
+          bottleneck,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setErrorMsg(data.error || "Could not submit. Please try again.");
+      } else {
+        setSubmitted(true);
+      }
+    } catch {
+      setErrorMsg("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <div>
-      {/* 1. Hero Section */}
       <section className="border-b border-mendly-green/10 py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
@@ -40,10 +77,8 @@ export default function BookDemoPage() {
         </div>
       </section>
 
-      {/* 2. Slot Picker + Calendly + Form */}
       <section className="py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          {/* Left Column */}
           <div className="space-y-6">
             <div className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6">
               <div className="flex items-center gap-2 text-mendly-green">
@@ -88,7 +123,6 @@ export default function BookDemoPage() {
               </div>
             </div>
 
-            {/* 3. What Happens Next + Direct Contact */}
             <div className="rounded-2xl bg-mendly-mint p-6">
               <h3 className="font-serif text-xl font-bold">
                 What Happens Next (3 Steps)
@@ -122,7 +156,6 @@ export default function BookDemoPage() {
             </div>
           </div>
 
-          {/* Right Column: Short Inquiry Form */}
           <div className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-8">
             {submitted ? (
               <div className="py-12 text-center">
@@ -145,13 +178,7 @@ export default function BookDemoPage() {
                 </a>
               </div>
             ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-                className="space-y-4"
-              >
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <h2 className="font-serif text-2xl font-bold">
                   Book Your Free Consultation
                 </h2>
@@ -162,6 +189,8 @@ export default function BookDemoPage() {
                   <input
                     required
                     type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
                     className="mt-1 w-full rounded-lg border border-mendly-green/20 px-4 py-2.5 text-sm outline-none focus:border-mendly-green"
                   />
@@ -173,6 +202,8 @@ export default function BookDemoPage() {
                   <input
                     required
                     type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
                     className="mt-1 w-full rounded-lg border border-mendly-green/20 px-4 py-2.5 text-sm outline-none focus:border-mendly-green"
                   />
@@ -181,7 +212,11 @@ export default function BookDemoPage() {
                   <label className="block text-sm font-medium text-mendly-ink">
                     Your Role
                   </label>
-                  <select className="mt-1 w-full rounded-lg border border-mendly-green/20 px-4 py-2.5 text-sm outline-none focus:border-mendly-green">
+                  <select
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-mendly-green/20 px-4 py-2.5 text-sm outline-none focus:border-mendly-green"
+                  >
                     <option>Founder / Executive</option>
                     <option>Sales Leader</option>
                     <option>Business Development</option>
@@ -196,15 +231,25 @@ export default function BookDemoPage() {
                   <textarea
                     required
                     rows={3}
+                    value={bottleneck}
+                    onChange={(e) => setBottleneck(e.target.value)}
                     placeholder="Describe where leads, research, or follow-ups get stuck..."
                     className="mt-1 w-full rounded-lg border border-mendly-green/20 px-4 py-2.5 text-sm outline-none focus:border-mendly-green"
                   />
                 </div>
+
+                {errorMsg && (
+                  <p className="text-xs font-medium text-red-600">{errorMsg}</p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full rounded-lg bg-mendly-green py-3 text-sm font-semibold text-white transition hover:bg-mendly-green-dark"
+                  disabled={submitting}
+                  className="w-full rounded-lg bg-mendly-green py-3 text-sm font-semibold text-white transition hover:bg-mendly-green-dark disabled:opacity-60"
                 >
-                  Book a Demo ({selectedDay})
+                  {submitting
+                    ? "Submitting..."
+                    : `Book a Demo (${selectedDay})`}
                 </button>
               </form>
             )}
@@ -212,7 +257,6 @@ export default function BookDemoPage() {
         </div>
       </section>
 
-      {/* 4. Quick FAQs */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-6 font-serif text-3xl font-bold">Quick FAQs</h2>

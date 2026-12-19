@@ -3,7 +3,7 @@ import HeroSection from "@/components/sections/HeroSection";
 import ProblemsSlideshow from "@/components/sections/ProblemsSlideshow";
 import HowItWorksSlider from "@/components/sections/HowItWorksSlider";
 import ServicesBento from "@/components/sections/ServicesBento";
-import WhoItsForPanels from "@/components/sections/WhoItsForPanels";
+import BlogSection from "@/components/sections/BlogSection";
 import StickyReveal from "@/components/ui/StickyReveal";
 import {
   StickyWorkflowSection,
@@ -15,18 +15,14 @@ import { PRODUCTS } from "@/data/mendly";
 export default function HomePage() {
   return (
     <div>
-      {/* 1 & 2. Sticky Hero Curtain Reveal -> Problems We Solve rises over it */}
       <StickyReveal
         pinned={<HeroSection />}
         incoming={<ProblemsSlideshow />}
       />
 
-      {/* Outgoing curtain rising smoothly over stuck final Problem card */}
       <div className="relative z-20 rounded-t-[24px] bg-[#F8F5EE] shadow-[0_-24px_60px_rgba(10,30,22,0.18)] md:rounded-t-[32px] lg:-mt-[100svh]">
-        {/* Voyc-Style Sticky Split-Scroll Workflow */}
         <StickyWorkflowSection />
 
-        {/* 3. Core Offerings */}
         <section className="bg-mendly-mint/60 py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -73,22 +69,15 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Voyc-Style Sticky Stacking Hub Bands */}
         <StickyStackHubs />
-
-        {/* 4. How Mendly Works — Premium Voyc-Style Carousel */}
         <HowItWorksSlider />
       </div>
 
-      {/* 5. Workflow & Operations Support — 4-Column Bento Grid */}
       <ServicesBento />
 
-      {/* 6. Who Mendly Is For — Dark Expanding Panels / Mobile Accordion */}
-      <div className="bg-[#F8F5EE] px-0 sm:px-0">
-        <WhoItsForPanels />
-      </div>
+      {/* Blog Section */}
+      <BlogSection />
 
-      {/* 7. What Makes Mendly Different (Auto-Sliding Voyc-Style Carousel) */}
       <AutoSliderCarousel />
     </div>
   );

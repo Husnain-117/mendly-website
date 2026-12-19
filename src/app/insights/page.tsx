@@ -1,49 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PRIMARY_CTA } from "@/data/mendly";
-
-const ARTICLES = [
-  {
-    title: "AI Workflow Guide: From Raw Profile to Reviewed Opener",
-    category: "AI Workflows",
-    readTime: "5 min read",
-    summary:
-      "How AI extracts verified public context, scores lead fit, and prepares a consultative draft while keeping a human in full control.",
-  },
-  {
-    title: "Why Small Batches Outperform 1,000-Lead Cold Blasts",
-    category: "Outbound Strategy",
-    readTime: "4 min read",
-    summary:
-      "How batch-by-batch prospecting improves reply quality, protects domain/profile trust, and reveals real market signals.",
-  },
-  {
-    title: "Listen. Map. Mend. Test. Improve. — Our Delivery Playbook",
-    category: "Operations & CRM",
-    readTime: "6 min read",
-    summary:
-      "Why fixing one operational bottleneck at a time beats buying oversized software your team refuses to use.",
-  },
-  {
-    title: "Problem-Discovery Messaging: Ask Before You Pitch",
-    category: "Outbound Strategy",
-    readTime: "4 min read",
-    summary:
-      "Practical examples of opening LinkedIn and email conversations around real business bottlenecks.",
-  },
-];
+import type { BlogPost } from "@/lib/cms";
 
 const CATEGORIES = ["All", "AI Workflows", "Outbound Strategy", "Operations & CRM"];
 
 export default function InsightsPage() {
+  const [articles, setArticles] = useState<BlogPost[]>([]);
   const [active, setActive] = useState("All");
+
+  useEffect(() => {
+    fetch("/api/blogs")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data.blogs)) setArticles(data.blogs);
+      })
+      .catch(() => {});
+  }, []);
+
   const filtered =
     active === "All"
-      ? ARTICLES
-      : ARTICLES.filter((a) => a.category === active);
+      ? articles
+      : articles.filter((a) => a.category === active);
 
   return (
     <div>
@@ -56,7 +37,6 @@ export default function InsightsPage() {
             Practical playbooks for research-led growth & AI workflows.
           </h1>
 
-          {/* 4 Auto-Moving Options */}
           <div className="mt-8 inline-flex flex-wrap gap-3">
             {CATEGORIES.map((cat, idx) => {
               const isActive = active === cat;
@@ -85,8 +65,8 @@ export default function InsightsPage() {
           <div key={active} className="grid gap-6 md:grid-cols-2">
             {filtered.map((art) => (
               <article
-                key={art.title}
-                className="card-3d card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
+                key={art.id}
+                className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="rounded bg-mendly-mint px-2.5 py-1 font-semibold text-mendly-green">
@@ -95,9 +75,17 @@ export default function InsightsPage() {
                   <span className="text-mendly-muted">{art.readTime}</span>
                 </div>
                 <h2 className="mt-4 font-serif text-2xl font-bold">
-                  {art.title}
+                  <Link href={`/blog/${art.slug}`} className="hover:underline">
+                    {art.title}
+                  </Link>
                 </h2>
                 <p className="mt-2 text-sm text-mendly-muted">{art.summary}</p>
+                <Link
+                  href={`/blog/${art.slug}`}
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-mendly-green hover:underline"
+                >
+                  Read full guide <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </article>
             ))}
           </div>

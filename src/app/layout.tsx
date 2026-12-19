@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import FirstTimeLoader from "@/components/ui/FirstTimeLoader";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import type { Metadata } from "next";
@@ -36,9 +37,13 @@ export default function RootLayout({
       <body className="antialiased">
         <SmoothScrollProvider>
           <FirstTimeLoader />
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
           <main className="min-h-screen">{children}</main>
-          <FinalCTA />
+          <Suspense fallback={null}>
+            <FinalCTA />
+          </Suspense>
           <Footer />
         </SmoothScrollProvider>
       </body>
