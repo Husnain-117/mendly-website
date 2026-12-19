@@ -374,14 +374,14 @@ export function StickyStackHubs() {
                   })}
                 </div>
 
-                {/* Center Mendly Real Logo */}
-                <div className="absolute flex h-16 w-24 items-center justify-center overflow-hidden rounded-2xl border border-mendly-green/20 bg-mendly-cream px-1.5 shadow-xl">
+                {/* Center Mendly Real Logo (Transparent Blend) */}
+                <div className="absolute flex h-16 w-24 items-center justify-center overflow-hidden rounded-2xl border border-mendly-green/20 bg-white px-1.5 shadow-xl">
                   <Image
                     src="/logo.jpg"
                     alt="Mendly"
                     width={96}
                     height={96}
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center brightness-105 contrast-125 mix-blend-multiply"
                   />
                 </div>
               </div>

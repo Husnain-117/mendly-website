@@ -49,7 +49,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-mendly-green/10 bg-mendly-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* Mendly Real Logo */}
+        {/* Mendly Real Logo (No Background Box) */}
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
@@ -61,7 +61,7 @@ export default function Navbar() {
               alt="Mendly"
               width={128}
               height={128}
-              className="h-full w-full object-cover object-center mix-blend-multiply"
+              className="h-full w-full object-cover object-center brightness-105 contrast-125 mix-blend-multiply"
               priority
             />
           </div>
