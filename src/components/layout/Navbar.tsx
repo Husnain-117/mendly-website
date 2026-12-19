@@ -30,7 +30,6 @@ const NAV_GROUPS = [
     links: [
       { label: "About Mendly", href: "/about" },
       { label: "Blog", href: "/blog" },
-      { label: "Insights & Guides", href: "/insights" },
       { label: "Admin Panel", href: "/admin" },
       { label: "Trust, Privacy & Terms", href: "/trust-privacy" },
     ],
@@ -137,18 +136,9 @@ export default function Navbar() {
           <Link href="/problems" className={linkClass("/problems")}>
             Problems
           </Link>
-          <Link href="/blog" className={linkClass("/blog")}>
-            Blog
-          </Link>
         </nav>
 
         <div className="hidden shrink-0 items-center justify-self-end gap-2.5 lg:flex">
-          <Link
-            href="/admin"
-            className="whitespace-nowrap shrink-0 px-2.5 py-2 text-[13.5px] font-medium text-hero-pine/85 transition-colors duration-200 hover:text-hero-pine focus-visible:outline-none"
-          >
-            Admin
-          </Link>
           <Link
             href="/login"
             className="whitespace-nowrap shrink-0 px-2.5 py-2 text-[13.5px] font-medium text-hero-pine/85 transition-colors duration-200 hover:text-hero-pine focus-visible:outline-none"
