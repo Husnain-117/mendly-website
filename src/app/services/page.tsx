@@ -113,7 +113,7 @@ export default function ServicesPage() {
           <h2 className="font-serif text-3xl font-bold">
             How Delivery & Execution Work: Listen. Map. Mend. Test. Improve.
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-5">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {DELIVERY_METHOD.map((d) => (
               <div
                 key={d.step}

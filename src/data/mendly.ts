@@ -281,36 +281,48 @@ export const PROBLEMS = [
     cost: "Teams spend hours reading profiles, company pages, and posts before writing one message.",
     solution:
       "Mendly Prospect Research Engine turns public profile, company, and activity data into a fast, structured brief.",
+    ctaLabel: "Book a Demo",
+    ctaHref: "/book-demo",
   },
   {
     problem: "Generic outreach gets ignored",
     cost: "Mass-produced templates feel irrelevant and damage brand credibility.",
     solution:
       "Mendly Outreach Assistant drafts messages grounded in verified context and consultative problem-discovery.",
+    ctaLabel: "Book a Demo",
+    ctaHref: "/book-demo",
   },
   {
     problem: "Teams contact the wrong people",
     cost: "Random title searches waste effort on contacts with no buying authority or need.",
     solution:
       "Ideal Customer Profiling + Lead Qualification Scorecard filter for genuine decision-makers.",
+    ctaLabel: "Book a Demo",
+    ctaHref: "/book-demo",
   },
   {
     problem: "No clear outreach process",
     cost: "Inconsistent, ad-hoc prospecting makes pipeline unpredictable.",
     solution:
       "Mendly Campaign Builder creates a repeatable batch-by-batch workflow with clear completion rules.",
+    ctaLabel: "Book a Demo",
+    ctaHref: "/book-demo",
   },
   {
     problem: "Weak follow-up discipline",
     cost: "Prospects are contacted once and forgotten when busy weeks hit.",
     solution:
       "Mendly Sales Tracker organizes follow-up schedules, statuses, and next-step reminders.",
+    ctaLabel: "Book a Demo",
+    ctaHref: "/book-demo",
   },
   {
     problem: "Limited visibility into what works",
     cost: "Decisions rely on guesswork instead of knowing which angles win replies.",
     solution:
       "Mendly Insight Reports track which audiences and messages create meaningful conversations.",
+    ctaLabel: "Book a Demo",
+    ctaHref: "/book-demo",
   },
 ];
 

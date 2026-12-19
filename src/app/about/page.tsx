@@ -225,7 +225,7 @@ export default function HomePage() {
           <h2 className="mt-2 font-serif text-3xl font-bold md:text-4xl">
             5 Core Principles Behind Every Workflow
           </h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-5">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {DIFFERENTIATORS.map((d, i) => (
               <div
                 key={d.title}

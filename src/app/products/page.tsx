@@ -101,7 +101,7 @@ export default function ProductsPage() {
           <h2 className="font-serif text-3xl font-bold">
             How the Products Work Together
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-6">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
             {HOW_IT_WORKS_STEPS.map((s) => (
               <div
                 key={s.step}

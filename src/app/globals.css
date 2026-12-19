@@ -9,11 +9,23 @@
   --color-mendly-ink: #1a2420;
   --color-mendly-muted: #52615a;
 
+  /* Exact Hero Redesign Brand Palette */
+  --color-hero-forest: #1f4d3a;
+  --color-hero-pine: #12352a;
+  --color-hero-sage: #a9c9b1;
+  --color-hero-mint: #e4f0e7;
+  --color-hero-cream: #faf7f0;
+  --color-hero-marigold: #f2b84b;
+
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, serif;
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   body {
     background-color: var(--color-mendly-cream);
     color: var(--color-mendly-ink);
@@ -23,6 +35,29 @@
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
     color: var(--color-mendly-green);
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--nav-height, 68px) + 16px);
+  }
+}
+
+.site-container {
+  width: 100%;
+  max-width: 80rem; /* 1280px — shared between Navbar, Hero & HeroTrustStrip */
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    padding-inline: 2rem;
   }
 }
 
@@ -129,4 +164,289 @@
 
 .animate-orbit-reverse {
   animation: orbitSpinReverse 28s linear infinite;
+}
+
+/* ============================================================
+   MENDLY HERO REDESIGN — Atmospheric Motion & Sculptural Masks
+   ============================================================ */
+@keyframes heroGlowEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroSculptureEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.965) translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroAmbientFloatLeft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes heroAmbientFloatRight {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@keyframes heroArtifactFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes heroGlowBreath {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.045);
+  }
+}
+
+@keyframes heroParticleDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes heroOrbitDash {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes heroScrollCue {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+    opacity: 1;
+  }
+}
+
+.hero-glow-enter {
+  animation: heroGlowEnter 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-glow-breath {
+  animation: heroGlowBreath 9s ease-in-out infinite;
+}
+
+.hero-orbit-enter {
+  animation: heroGlowEnter 1200ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.hero-orbit-drift {
+  animation: heroOrbitDash 26s linear infinite;
+}
+
+.hero-sculpture-enter {
+  animation: heroSculptureEnter 1250ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.hero-sculpture-enter-right {
+  animation: heroSculptureEnter 1250ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.hero-float-left {
+  animation: heroAmbientFloatLeft 9.5s ease-in-out infinite;
+}
+
+.hero-float-right {
+  animation: heroAmbientFloatRight 11s ease-in-out infinite;
+}
+
+.hero-artifact-float {
+  animation: heroArtifactFloat 7.5s ease-in-out infinite;
+}
+
+.hero-artifact-float-slow {
+  animation: heroArtifactFloat 8.8s ease-in-out 1.4s infinite;
+}
+
+.hero-fade-up-1 {
+  animation: heroFadeUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+.hero-fade-up-2 {
+  animation: heroFadeUp 750ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+}
+
+.hero-fade-up-3 {
+  animation: heroFadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) 500ms both;
+}
+
+.hero-fade-up-4 {
+  animation: heroFadeUp 850ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both;
+}
+
+.hero-particle {
+  animation: heroParticleDrift 10s ease-in-out infinite;
+}
+
+.hero-scroll-cue {
+  animation: heroScrollCue 2.8s ease-in-out infinite;
+}
+
+.hero-dark-dots {
+  background-image: radial-gradient(rgba(169, 201, 177, 0.14) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+}
+
+.hero-dot-matrix {
+  background-image: radial-gradient(rgba(31, 77, 58, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ============================================================
+   HERO TRUST STRIP — Seamless CSS-only Infinite Marquee
+   ============================================================ */
+:root {
+  --nav-height: 68px;
+  --trust-marquee-duration: 40s;
+}
+
+@keyframes heroTrustEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroTrustMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero-trust-enter {
+  animation: heroTrustEnter 800ms ease-out 600ms both;
+}
+
+.hero-trust-viewport {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 12%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+.hero-trust-track {
+  will-change: transform;
+  animation: heroTrustMarquee var(--trust-marquee-duration) linear infinite;
+}
+
+.hero-trust-viewport:hover .hero-trust-track,
+.hero-trust-viewport:focus-within .hero-trust-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow-enter,
+  .hero-glow-breath,
+  .hero-orbit-enter,
+  .hero-orbit-drift,
+  .hero-sculpture-enter,
+  .hero-sculpture-enter-right,
+  .hero-float-left,
+  .hero-float-right,
+  .hero-artifact-float,
+  .hero-artifact-float-slow,
+  .hero-fade-up-1,
+  .hero-fade-up-2,
+  .hero-fade-up-3,
+  .hero-fade-up-4,
+  .hero-particle,
+  .hero-scroll-cue,
+  .hero-trust-enter,
+  .card-3d,
+  .hero-3d-auto,
+  .hero-layer-auto,
+  .pill-wave-auto,
+  .animate-orbit,
+  .animate-orbit-reverse {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-trust-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-trust-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-trust-track {
+    display: none !important;
+  }
+
+  .hero-trust-static {
+    display: flex !important;
+  }
 }

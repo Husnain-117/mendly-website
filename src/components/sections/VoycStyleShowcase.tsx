@@ -17,38 +17,7 @@ import {
 } from "lucide-react";
 import { PRIMARY_CTA, DIFFERENTIATORS } from "@/data/mendly";
 
-/* 1. Continuous Auto-Scrolling Marquee (Below Hero) */
-export function MarqueeStrip() {
-  const items = [
-    "Founders",
-    "Sales Leaders",
-    "BD Teams",
-    "Agencies",
-    "Consultants",
-    "Service Providers",
-    "Saudi Arabia",
-    "UAE",
-    "Middle East (GCC)",
-    "United Kingdom",
-  ];
-
-  return (
-    <div className="overflow-hidden border-b border-mendly-green/10 bg-white py-4">
-      <div className="animate-marquee items-center gap-10">
-        {[...items, ...items].map((label, idx) => (
-          <div key={`${label}-${idx}`} className="flex items-center gap-3 px-4">
-            <span className="h-2 w-2 rounded-full bg-mendly-gold" />
-            <span className="whitespace-nowrap text-sm font-semibold tracking-wide text-mendly-green/80">
-              {label}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* 2. Upgraded Clean & Interactive Split-Scroll Workflow */
+/* 1. Upgraded Clean & Interactive Split-Scroll Workflow */
 const SPLIT_STEPS = [
   {
     tag: "01 • RESEARCH",

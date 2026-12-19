@@ -1,4 +1,5 @@
 import FirstTimeLoader from "@/components/ui/FirstTimeLoader";
+import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
@@ -13,6 +14,8 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-source-serif",
 });
 
@@ -31,11 +34,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plusJakarta.variable} ${sourceSerif.variable}`}>
       <body className="antialiased">
-        <FirstTimeLoader />
-        <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <FinalCTA />
-        <Footer />
+        <SmoothScrollProvider>
+          <FirstTimeLoader />
+          <Navbar />
+          <main className="min-h-screen">{children}</main>
+          <FinalCTA />
+          <Footer />
+        </SmoothScrollProvider>
       </body>
     </html>
   );
