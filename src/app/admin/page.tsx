@@ -14,14 +14,19 @@ import {
   LogOut,
   ExternalLink,
   CheckCircle2,
+  ArrowLeft,
+  Mail,
 } from "lucide-react";
 import type { BlogPost, DemoRequest } from "@/lib/cms";
+import { SITE_INFO } from "@/data/mendly";
 
 const CATEGORIES = ["AI Workflows", "Outbound Strategy", "Operations & CRM"];
 
 export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showForgot, setShowForgot] = useState(false);
   const [authError, setAuthError] = useState("");
   const [tab, setTab] = useState<"blogs" | "demos">("blogs");
 
@@ -76,9 +81,10 @@ export default function AdminPage() {
       sessionStorage.setItem("mendly_admin_auth", "1");
       setAuthenticated(true);
       setPassword("");
+      setShowForgot(false);
       loadData();
     } else {
-      setAuthError("Incorrect admin password.");
+      setAuthError("Incorrect admin password. Try again or use Forgot password.");
     }
   };
 
@@ -181,49 +187,103 @@ export default function AdminPage() {
 
   if (!authenticated) {
     return (
-      <section className="py-20">
-        <div className="mx-auto max-w-md px-4">
-          <div className="rounded-3xl border border-mendly-green/15 bg-white p-8 shadow-lg">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-mendly-green text-mendly-gold">
-                <Lock className="h-5 w-5" />
-              </div>
-              <div>
-                <h1 className="font-serif text-2xl font-bold text-mendly-green">
-                  Mendly Admin
-                </h1>
-                <p className="text-xs text-mendly-muted">
-                  Manage blogs, insights & demo requests
-                </p>
-              </div>
+      <section className="flex min-h-[75vh] items-center justify-center px-4 py-16">
+        <div className="w-full max-w-md rounded-3xl border border-mendly-green/15 bg-white p-8 shadow-xl">
+          <div className="flex items-center gap-3.5">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-mendly-green text-mendly-gold shadow-sm">
+              <Lock className="h-5 w-5" />
             </div>
+            <div>
+              <h1 className="font-serif text-2xl font-bold text-mendly-green">
+                Mendly Admin
+              </h1>
+              <p className="text-xs text-mendly-muted">
+                Sign in to manage content & demo requests
+              </p>
+            </div>
+          </div>
 
-            <form onSubmit={handleLogin} className="mt-6 space-y-4">
-              <div>
+          <form onSubmit={handleLogin} className="mt-6 space-y-4">
+            <div>
+              <div className="flex items-center justify-between">
                 <label className="block text-sm font-medium text-mendly-ink">
                   Admin Password
                 </label>
+                <button
+                  type="button"
+                  onClick={() => setShowForgot(!showForgot)}
+                  className="text-xs font-semibold text-mendly-green hover:underline"
+                >
+                  {showForgot ? "Hide help" : "Forgot password?"}
+                </button>
+              </div>
+
+              <div className="relative mt-1.5">
                 <input
                   required
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter admin password"
-                  className="mt-1 w-full rounded-lg border border-mendly-green/20 px-4 py-2.5 text-sm outline-none focus:border-mendly-green"
+                  className="w-full rounded-xl border border-mendly-green/20 py-2.5 pl-4 pr-10 text-sm outline-none transition focus:border-mendly-green"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label="Toggle password visibility"
+                  className="absolute right-3 top-2.5 text-mendly-muted hover:text-mendly-green"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
               </div>
+            </div>
 
-              {authError && (
-                <p className="text-xs font-medium text-red-600">{authError}</p>
-              )}
+            {showForgot && (
+              <div className="rounded-xl border border-mendly-green/15 bg-mendly-mint/70 p-4 text-xs leading-relaxed text-mendly-ink">
+                <p className="font-semibold text-mendly-green">
+                  Reset Admin Password
+                </p>
+                <p className="mt-1 text-mendly-muted">
+                  The admin password is stored securely in your hosting{" "}
+                  <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px]">
+                    ADMIN_PASSWORD
+                  </code>{" "}
+                  environment variable (Vercel → Settings → Environment Variables).
+                </p>
+                <a
+                  href={`mailto:${SITE_INFO.founderEmail}?subject=Mendly%20Admin%20Password%20Reset`}
+                  className="mt-2.5 inline-flex items-center gap-1.5 font-semibold text-mendly-green hover:underline"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  Request reset via {SITE_INFO.founderEmail}
+                </a>
+              </div>
+            )}
 
-              <button
-                type="submit"
-                className="w-full rounded-lg bg-mendly-green py-3 text-sm font-semibold text-white transition hover:bg-mendly-green-dark"
-              >
-                Unlock Admin Dashboard
-              </button>
-            </form>
+            {authError && (
+              <p className="text-xs font-medium text-red-600">{authError}</p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-mendly-green py-3 text-sm font-semibold text-white transition hover:bg-mendly-green-dark"
+            >
+              Unlock Admin Dashboard
+            </button>
+          </form>
+
+          <div className="mt-6 border-t border-mendly-green/10 pt-4 text-center">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-mendly-muted hover:text-mendly-green"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Website
+            </Link>
           </div>
         </div>
       </section>
@@ -236,7 +296,6 @@ export default function AdminPage() {
   return (
     <section className="py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-mendly-green/10 pb-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
@@ -264,7 +323,6 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {/* Stats */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-mendly-green/12 bg-white p-5">
             <p className="text-xs font-medium text-mendly-muted">Total Blogs</p>
@@ -292,7 +350,6 @@ export default function AdminPage() {
           </div>
         </div>
 
-        {/* Tabs */}
         <div className="mt-8 flex gap-3">
           <button
             type="button"
@@ -327,10 +384,8 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* TAB 1: BLOGS */}
         {tab === "blogs" && (
           <div className="mt-6 grid gap-8 lg:grid-cols-5">
-            {/* Blog Form */}
             <form
               onSubmit={handleSaveBlog}
               className="space-y-4 rounded-2xl border border-mendly-green/15 bg-white p-6 lg:col-span-2"
@@ -454,7 +509,6 @@ export default function AdminPage() {
               </button>
             </form>
 
-            {/* Blog List */}
             <div className="space-y-4 lg:col-span-3">
               {loading ? (
                 <p className="text-sm text-mendly-muted">Loading posts...</p>
@@ -531,7 +585,6 @@ export default function AdminPage() {
           </div>
         )}
 
-        {/* TAB 2: DEMO REQUESTS */}
         {tab === "demos" && (
           <div className="mt-6 space-y-4">
             {demos.length === 0 ? (
