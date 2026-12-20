@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PRIMARY_CTA, CORE_SERVICES, PROBLEMS } from "@/data/mendly";
 import FAQAccordion from "@/components/ui/FAQAccordion";
+import StickyCardStack from "@/components/ui/StickyCardStack";
 
 const SERVICE_FAQS = [
   {
@@ -29,7 +30,6 @@ const DELIVERY_METHOD = [
 export default function ServicesPage() {
   return (
     <div>
-      {/* 1. Hero */}
       <section className="border-b border-mendly-green/10 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
@@ -54,40 +54,56 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 2. All 8 Core Services (with Sub-page links) */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl font-bold">
+          <h2 className="mb-10 font-serif text-3xl font-bold">
             All 8 Core Mendly Services
           </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <StickyCardStack>
             {CORE_SERVICES.map((srv) => (
-              <Link
+              <div
                 key={srv.slug}
-                href={`/services/${srv.slug}`}
-                className="group flex flex-col justify-between card-3d rounded-2xl border border-mendly-green/15 bg-white p-6 transition hover:border-mendly-green"
+                className="grid items-center gap-6 lg:grid-cols-[1.1fr_1.2fr_auto] lg:gap-10"
               >
                 <div>
-                  <span className="text-xs font-bold text-mendly-gold">
-                    {srv.number}
-                  </span>
-                  <h3 className="mt-2 font-serif text-xl font-bold group-hover:underline">
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="font-bold text-mendly-gold">
+                      SERVICE {srv.number}
+                    </span>
+                    <span className="rounded bg-mendly-mint px-2.5 py-0.5 font-semibold text-mendly-green">
+                      {srv.category}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-serif text-2xl font-bold text-mendly-green">
                     {srv.title}
                   </h3>
-                  <p className="mt-2 text-sm text-mendly-muted">
+                </div>
+
+                <div>
+                  <p className="text-sm leading-relaxed text-mendly-muted">
                     {srv.shortDesc}
                   </p>
+                  <p className="mt-2 text-xs text-mendly-ink">
+                    <strong className="text-mendly-green">Solves:</strong>{" "}
+                    {srv.problem}
+                  </p>
                 </div>
-                <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-mendly-green">
-                  View Service Details <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
+
+                <div>
+                  <Link
+                    href={`/services/${srv.slug}`}
+                    className="inline-flex items-center gap-2 rounded-lg bg-mendly-green px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-hero-forest"
+                  >
+                    View Service Details
+                    <ArrowRight className="h-3.5 w-3.5 text-mendly-gold" />
+                  </Link>
+                </div>
+              </div>
             ))}
-          </div>
+          </StickyCardStack>
         </div>
       </section>
 
-      {/* 3. Bottlenecks Solved */}
       <section className="bg-mendly-mint py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl font-bold">
@@ -107,7 +123,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 4. Delivery Method */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl font-bold">
@@ -130,7 +145,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 5 & 6. FAQs */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-8 font-serif text-3xl font-bold">Service FAQs</h2>

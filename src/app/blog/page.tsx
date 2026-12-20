@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Search, BookOpen } from "lucide-react";
 import type { BlogPost } from "@/lib/cms";
+import StickyCardStack from "@/components/ui/StickyCardStack";
 
 const CATEGORIES = ["All", "AI Workflows", "Outbound Strategy", "Operations & CRM"];
 
@@ -96,46 +97,49 @@ export default function BlogPage() {
               </p>
             </div>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((post) => (
-                <article
+            <StickyCardStack key={`${activeCategory}-${search}`}>
+              {filtered.map((post, idx) => (
+                <div
                   key={post.id}
-                  className="flex flex-col justify-between rounded-2xl border border-mendly-green/15 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md"
+                  className="grid items-center gap-6 lg:grid-cols-[1.2fr_1fr_auto] lg:gap-10"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="rounded bg-mendly-mint px-2.5 py-1 font-semibold text-mendly-green">
+                    <div className="flex items-center gap-2.5 text-xs">
+                      <span className="font-bold tracking-wider text-mendly-gold">
+                        ARTICLE {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="rounded bg-mendly-mint px-2.5 py-0.5 font-semibold text-mendly-green">
                         {post.category}
                       </span>
-                      <span className="text-mendly-muted">{post.readTime}</span>
                     </div>
-
-                    <h2 className="mt-4 font-serif text-2xl font-bold leading-snug text-mendly-green">
+                    <h2 className="mt-2 font-serif text-2xl font-bold leading-snug text-mendly-green">
                       <Link href={`/blog/${post.slug}`} className="hover:underline">
                         {post.title}
                       </Link>
                     </h2>
+                  </div>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-mendly-muted">
+                  <div>
+                    <p className="text-sm leading-relaxed text-mendly-muted">
                       {post.summary}
+                    </p>
+                    <p className="mt-3 text-xs text-mendly-muted">
+                      {post.author} • {post.date} • {post.readTime}
                     </p>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-mendly-green/10 pt-4 text-xs">
-                    <span className="text-mendly-muted">
-                      {post.author} • {post.date}
-                    </span>
+                  <div>
                     <Link
                       href={`/blog/${post.slug}`}
-                      className="inline-flex items-center gap-1 font-semibold text-mendly-green hover:underline"
+                      className="inline-flex items-center gap-2 rounded-lg bg-mendly-green px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-hero-forest"
                     >
                       Read Article
-                      <ArrowRight className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-3.5 w-3.5 text-mendly-gold" />
                     </Link>
                   </div>
-                </article>
+                </div>
               ))}
-            </div>
+            </StickyCardStack>
           )}
         </div>
       </section>

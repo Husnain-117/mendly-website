@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import FirstTimeLoader from "@/components/ui/FirstTimeLoader";
+import InnerPageShell from "@/components/ui/InnerPageShell";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
@@ -40,7 +41,9 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <Navbar />
           </Suspense>
-          <main className="min-h-screen">{children}</main>
+          <Suspense fallback={<main className="min-h-screen">{children}</main>}>
+            <InnerPageShell>{children}</InnerPageShell>
+          </Suspense>
           <Suspense fallback={null}>
             <FinalCTA />
           </Suspense>

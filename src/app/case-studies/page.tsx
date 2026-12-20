@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PRIMARY_CTA } from "@/data/mendly";
+import StickyCardStack from "@/components/ui/StickyCardStack";
 
 const SAMPLE_WORKFLOWS = [
   {
@@ -31,54 +32,59 @@ const SAMPLE_WORKFLOWS = [
 
 export default function CaseStudiesPage() {
   return (
-    <div>
-      <section className="border-b border-mendly-green/10 py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-12 max-w-3xl text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
             Case Studies & Proof
           </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl font-bold md:text-5xl">
+          <h2 className="mt-2 font-serif text-3xl font-bold md:text-4xl">
             Proof Built on Context, Structure, and Human Review
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg text-mendly-muted">
-            Illustrative workflow breakdowns and production systems built by
-            Mendly’s founder—presented honestly without inflated claims.
-          </p>
-          <div className="mt-8">
-            <Link
-              href={PRIMARY_CTA.href}
-              className="inline-flex items-center gap-2 rounded-lg bg-mendly-green px-6 py-3.5 text-sm font-semibold text-white"
-            >
-              {PRIMARY_CTA.label}
-              <ArrowRight className="h-4 w-4 text-mendly-gold" />
-            </Link>
-          </div>
+          </h2>
         </div>
-      </section>
 
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 md:grid-cols-3">
-            {SAMPLE_WORKFLOWS.map((w) => (
-              <div
-                key={w.title}
-                className="card-3d rounded-2xl border border-mendly-green/15 bg-white p-6"
-              >
-                <p className="text-xs font-bold uppercase text-mendly-gold">
-                  {w.context}
+        <StickyCardStack>
+          {SAMPLE_WORKFLOWS.map((w, idx) => (
+            <div
+              key={w.title}
+              className="grid items-start gap-6 lg:grid-cols-3 lg:gap-10"
+            >
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-mendly-gold">
+                  CASE 0{idx + 1} • {w.context}
+                </span>
+                <h3 className="mt-2 font-serif text-2xl font-bold text-mendly-green">
+                  {w.title}
+                </h3>
+              </div>
+
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wide text-mendly-muted">
+                  System Workflow
                 </p>
-                <h2 className="mt-2 font-serif text-2xl font-bold">{w.title}</h2>
-                <p className="mt-3 text-sm text-mendly-muted">
-                  <strong>System:</strong> {w.workflow}
-                </p>
-                <p className="mt-3 rounded-lg bg-mendly-mint p-3 text-sm text-mendly-green">
-                  <strong>Result:</strong> {w.outcome}
+                <p className="mt-2 text-sm leading-relaxed text-mendly-muted">
+                  {w.workflow}
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+
+              <div className="rounded-xl bg-mendly-mint p-5">
+                <p className="text-xs font-bold uppercase tracking-wide text-mendly-green">
+                  Result
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-mendly-ink">
+                  {w.outcome}
+                </p>
+                <Link
+                  href={PRIMARY_CTA.href}
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-mendly-green hover:underline"
+                >
+                  {PRIMARY_CTA.label} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </StickyCardStack>
+      </div>
     </div>
   );
 }
