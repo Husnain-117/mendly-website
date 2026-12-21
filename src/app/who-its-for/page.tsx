@@ -1,84 +1,74 @@
-import { AUDIENCES } from "@/data/mendly";
-import StickyCardStack from "@/components/ui/StickyCardStack";
-import ScrollMotionBox from "@/components/ui/ScrollMotionBox";
+import { AUDIENCES, PRIMARY_CTA, SECONDARY_CTA } from "@/data/mendly";
+import MotionHero from "@/components/motion/MotionHero";
+import MotionReveal from "@/components/motion/MotionReveal";
+import {
+  HumanControlBand,
+  ToolsOrbitDiagram,
+  WhoItsForTabs,
+} from "@/components/motion/WhoItsForSections";
 
 export default function WhoItsForPage() {
   return (
     <div>
-      <section className="py-20">
+      {/* 1. DARK GREEN — MotionHero */}
+      <MotionHero
+        badge="Who It’s For"
+        titleWords={[
+          "Built",
+          "for",
+          "teams",
+          "that",
+          "rely",
+          "on",
+          "thoughtful",
+          "outbound—not",
+          "mass",
+          "spam.",
+        ]}
+        highlightWords={["thoughtful", "outbound—not"]}
+        subtitle="Designed for founders, sales leaders, BD teams, agencies, consultants, and service providers using LinkedIn and multi-channel outreach."
+        primaryCta={PRIMARY_CTA}
+        secondaryCta={SECONDARY_CTA}
+        marqueeItems={AUDIENCES.map((a) => a.role)}
+      />
+
+      {/* 2. CREAM — 6 Teams Interactive Auto-Advancing Tabs */}
+      <section className="bg-hero-cream py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <MotionReveal className="mb-10 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
-              Who It’s For
+              Team Breakdown
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold md:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-bold leading-tight text-mendly-green md:text-4xl">
               Audience Breakdown & Supporting Tools
             </h2>
-          </div>
+          </MotionReveal>
 
-          <StickyCardStack>
-            {AUDIENCES.map((a, idx) => (
-              <div
-                key={a.role}
-                className="grid items-start gap-6 lg:grid-cols-3 lg:gap-10"
-              >
-                <div>
-                  <span className="text-xs font-bold tracking-wider text-mendly-gold">
-                    TEAM 0{idx + 1}
-                  </span>
-                  <h3 className="mt-1.5 font-serif text-2xl font-bold text-mendly-green">
-                    {a.role}
-                  </h3>
-                  <p className="mt-2 text-sm text-mendly-muted">
-                    <strong className="text-mendly-ink">Bottleneck:</strong>{" "}
-                    {a.pain}
-                  </p>
-                </div>
-
-                <div className="rounded-xl bg-mendly-mint p-5">
-                  <p className="text-xs font-bold uppercase tracking-wide text-mendly-green">
-                    How Mendly Fits
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-mendly-ink">
-                    {a.fit}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-mendly-muted">
-                    Supporting Tools
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {a.tools.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-md bg-mendly-cream px-2.5 py-1 text-xs font-medium text-mendly-green"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </StickyCardStack>
+          <WhoItsForTabs />
         </div>
       </section>
 
-      <section className="bg-mendly-mint py-20">
-        <ScrollMotionBox className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="card-3d rounded-2xl bg-white p-8 shadow-sm">
-            <h2 className="font-serif text-3xl font-bold">
-              Why Quality & Human Control Matter on LinkedIn & Multi-Channel
-            </h2>
-            <p className="mt-4 leading-relaxed text-mendly-ink">
-              Senior decision-makers spot automated templates immediately. Mendly
-              fits seamlessly into LinkedIn, email, and CRM workflows by keeping
-              batches focused, verifying every prospect detail, and ensuring a
-              human reviews each message before sending.
+      {/* 3. WHITE — Orbit Diagram of Tools */}
+      <section className="bg-white py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <MotionReveal className="mb-12 max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
+              Connected Ecosystem
             </p>
-          </div>
-        </ScrollMotionBox>
+            <h2 className="mt-2 font-serif text-3xl font-bold leading-tight text-mendly-green md:text-4xl">
+              How Mendly Tools Connect Around Your Team
+            </h2>
+          </MotionReveal>
+
+          <ToolsOrbitDiagram />
+        </div>
+      </section>
+
+      {/* 4. DARK GREEN — Quality & Human Control Band */}
+      <section className="bg-hero-pine py-20 text-hero-cream lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <HumanControlBand />
+        </div>
       </section>
     </div>
   );

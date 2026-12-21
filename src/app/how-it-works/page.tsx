@@ -1,9 +1,14 @@
-import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { ShieldCheck } from "lucide-react";
 import { HOW_IT_WORKS_STEPS, PRIMARY_CTA } from "@/data/mendly";
-import FAQAccordion from "@/components/ui/FAQAccordion";
-import StickyCardStack from "@/components/ui/StickyCardStack";
-import ScrollMotionBox from "@/components/ui/ScrollMotionBox";
+import MotionHero from "@/components/motion/MotionHero";
+import MotionReveal from "@/components/motion/MotionReveal";
+import HowItWorksStory from "@/components/motion/HowItWorksStory";
+import BeforeAfterSlider from "@/components/motion/BeforeAfterSlider";
+import AnimatedFAQ from "@/components/motion/AnimatedFAQ";
+import MagneticButton from "@/components/motion/MagneticButton";
 
 const WORKFLOW_FAQS = [
   {
@@ -17,110 +22,132 @@ const WORKFLOW_FAQS = [
 ];
 
 export default function HowItWorksPage() {
+  const reduced = useReducedMotion();
+
   return (
     <div>
-      <section className="py-20">
+      {/* 1. DARK GREEN — Hero + Marquee */}
+      <MotionHero
+        badge="Methodology & Process"
+        titleWords={[
+          "Understand",
+          "the",
+          "person",
+          "first.",
+          "Then",
+          "decide",
+          "whether",
+          "to",
+          "write",
+          "at",
+          "all.",
+        ]}
+        highlightWords={["first.", "write"]}
+        subtitle="Our 6-step workflow replaces guesswork and generic volume with researched, human-reviewed conversations."
+        primaryCta={PRIMARY_CTA}
+        secondaryCta={{ label: "See the 6 Steps", href: "#six-steps" }}
+        marqueeItems={HOW_IT_WORKS_STEPS.map((s) => `${s.step} • ${s.title}`)}
+      />
+
+      {/* 2. CREAM — 6-Step Pinned Scroll Story */}
+      <section id="six-steps" className="bg-hero-cream py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <MotionReveal className="mb-12 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
-              Methodology & Process
+              Step-By-Step System
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold md:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-bold leading-tight text-mendly-green md:text-4xl">
               The 6-Step Outbound Breakdown
             </h2>
-          </div>
+          </MotionReveal>
 
-          <StickyCardStack>
-            {HOW_IT_WORKS_STEPS.map((s) => (
-              <div
-                key={s.step}
-                className="grid items-center gap-6 lg:grid-cols-[1fr_1.4fr_auto] lg:gap-10"
-              >
-                <div>
-                  <span className="font-serif text-2xl font-bold text-mendly-gold">
-                    STEP {s.step}
-                  </span>
-                  <h3 className="mt-1 font-serif text-2xl font-bold text-mendly-green">
-                    {s.title}
-                  </h3>
-                </div>
-
-                <div>
-                  <span className="inline-block rounded-md bg-mendly-mint px-2.5 py-1 text-xs font-semibold text-mendly-green">
-                    {s.tool}
-                  </span>
-                  <p className="mt-3 text-base leading-relaxed text-mendly-muted">
-                    {s.desc}
-                  </p>
-                </div>
-
-                <div>
-                  <Link
-                    href={PRIMARY_CTA.href}
-                    className="inline-flex items-center gap-2 rounded-lg bg-mendly-green px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-hero-forest"
-                  >
-                    {PRIMARY_CTA.label}
-                    <ArrowRight className="h-3.5 w-3.5 text-mendly-gold" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </StickyCardStack>
+          <HowItWorksStory />
         </div>
       </section>
 
-      <section className="bg-mendly-green py-16 text-white">
-        <ScrollMotionBox className="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:px-6 lg:px-8 md:flex-row md:items-center">
-          <ShieldCheck className="h-12 w-12 shrink-0 text-mendly-gold" />
+      {/* 3. DARK GREEN — Human Review Banner with Animated Shield */}
+      <section className="bg-hero-pine py-16 text-white">
+        <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 sm:px-6 lg:px-8 md:flex-row md:items-center">
+          <div className="relative flex h-20 w-20 shrink-0 items-center justify-center">
+            <motion.span
+              aria-hidden="true"
+              animate={
+                reduced
+                  ? undefined
+                  : { scale: [1, 1.28, 1], opacity: [0.45, 0.12, 0.45] }
+              }
+              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-0 rounded-full border-2 border-mendly-gold"
+            />
+            <motion.span
+              aria-hidden="true"
+              animate={reduced ? undefined : { scale: [0.95, 1.08, 0.95] }}
+              transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-hero-forest text-mendly-gold shadow-lg"
+            >
+              <ShieldCheck className="h-8 w-8" />
+            </motion.span>
+          </div>
+
           <div>
-            <h2 className="font-serif text-2xl font-bold text-white">
+            <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
+              Quality & Trust Standard
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-bold leading-tight text-white md:text-3xl">
               Human-Reviewed Outreach Standard
             </h2>
-            <p className="mt-2 text-sm text-white/80 md:text-base">
+            <p className="mt-2 text-sm text-hero-mint/85 md:text-base">
               AI supports research, scoring, and drafting—while people keep
               judgment, relationships, fact-checking, and final approval. Nothing
               customer-facing goes out blindly.
             </p>
           </div>
-        </ScrollMotionBox>
-      </section>
-
-      <section className="py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-3xl font-bold">
-            Before vs. After Mendly
-          </h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <ScrollMotionBox delay={0.05}>
-              <div className="card-3d h-full rounded-2xl border border-mendly-green/15 bg-white p-6">
-                <h3 className="font-serif text-xl font-bold">Old Outbound</h3>
-                <ul className="mt-4 space-y-2 text-sm text-mendly-muted">
-                  <li>• Scraping huge lists with random job titles</li>
-                  <li>• Sending identical cold templates to thousands</li>
-                  <li>• Forgetting follow-ups in messy spreadsheets</li>
-                  <li>• Zero visibility into which message angles work</li>
-                </ul>
-              </div>
-            </ScrollMotionBox>
-            <ScrollMotionBox delay={0.15}>
-              <div className="card-3d h-full rounded-2xl bg-mendly-mint p-6">
-                <h3 className="font-serif text-xl font-bold">Mendly Process</h3>
-                <ul className="mt-4 space-y-2 text-sm text-mendly-ink">
-                  <li>• Focused batches of qualified decision-makers</li>
-                  <li>• Verified research briefs & problem-discovery drafts</li>
-                  <li>• Human review + Sales Tracker follow-up discipline</li>
-                  <li>• Insight Reports refining every batch</li>
-                </ul>
-              </div>
-            </ScrollMotionBox>
-          </div>
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      {/* 4. WHITE — Draggable Before vs. After Comparison Slider */}
+      <section className="bg-white py-20 lg:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <MotionReveal className="mb-10 max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
+              Interactive Comparison
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-bold leading-tight text-mendly-green md:text-4xl">
+              Before vs. After Mendly
+            </h2>
+            <p className="mt-2 text-sm text-mendly-muted">
+              Drag the gold handle left or right to compare old cold volume with
+              Mendly’s research-first workflow.
+            </p>
+          </MotionReveal>
+
+          <BeforeAfterSlider />
+        </div>
+      </section>
+
+      {/* 5. MINT — Animated FAQ Accordion + CTA */}
+      <section className="bg-mendly-mint py-20 lg:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-8 font-serif text-3xl font-bold">Workflow FAQs</h2>
-          <FAQAccordion items={WORKFLOW_FAQS} />
+          <MotionReveal>
+            <h2 className="mb-8 font-serif text-3xl font-bold leading-tight text-mendly-green">
+              Workflow FAQs
+            </h2>
+            <AnimatedFAQ items={WORKFLOW_FAQS} />
+          </MotionReveal>
+
+          <MotionReveal className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl bg-hero-pine p-8 text-hero-cream sm:flex-row sm:items-center sm:p-10">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
+                Start Your First Batch
+              </p>
+              <h3 className="mt-2 font-serif text-2xl font-bold text-white">
+                See how the 6-step system fits your team.
+              </h3>
+            </div>
+            <MagneticButton href={PRIMARY_CTA.href} variant="gold">
+              {PRIMARY_CTA.label}
+            </MagneticButton>
+          </MotionReveal>
         </div>
       </section>
     </div>

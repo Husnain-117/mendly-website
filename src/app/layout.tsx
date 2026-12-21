@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import FirstTimeLoader from "@/components/ui/FirstTimeLoader";
 import InnerPageShell from "@/components/ui/InnerPageShell";
+import ScrollProgressBar from "@/components/motion/ScrollProgressBar";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
