@@ -1,44 +1,62 @@
 import { NextResponse } from "next/server";
-import { getSupabaseServer, isSupabaseConfigured, mapDemoRow } from "@/lib/cms";
+import {
+  getSupabaseServer,
+  isSupabaseConfigured,
+  mapDemoRow,
+  PUBLIC_FORM_ERROR,
+} from "@/lib/cms";
 
 export async function GET() {
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
-      { error: "Supabase is not configured in .env.local", demos: [] },
-      { status: 500 }
-    );
-  }
-
-  const supabase = getSupabaseServer();
-  const { data, error } = await supabase
-    .from("demo_requests")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json({ demos: (data || []).map(mapDemoRow) });
-}
-
-export async function POST(request: Request) {
-  if (!isSupabaseConfigured()) {
-    return NextResponse.json(
-      { error: "Supabase is not configured in .env.local" },
+      { error: PUBLIC_FORM_ERROR, demos: [] },
       { status: 500 }
     );
   }
 
   try {
+    const supabase = getSupabaseServer();
+    const { data, error } = await supabase
+      .from("demo_requests")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("[API /api/demos GET]", error.message);
+      return NextResponse.json(
+        { error: PUBLIC_FORM_ERROR, demos: [] },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({ demos: (data || []).map(mapDemoRow) });
+  } catch (err) {
+    console.error("[API /api/demos GET]", err);
+    return NextResponse.json(
+      { error: PUBLIC_FORM_ERROR, demos: [] },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(request: Request) {
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json({ error: PUBLIC_FORM_ERROR }, { status: 500 });
+  }
+
+  try {
     const body = await request.json();
-    const name = String(body.name || "").trim();
-    const email = String(body.email || "").trim();
+    const fullName = String(body.full_name ?? body.name ?? "").trim();
+    const workEmail = String(body.work_email ?? body.email ?? "").trim();
+    const role = String(body.role || "Founder / Executive").trim();
+    const preferredSlot = String(
+      body.preferred_slot ?? body.preferredSlot ?? "Tomorrow, 11:00 AM"
+    ).trim();
     const bottleneck = String(body.bottleneck || "").trim();
 
-    if (!name || !email || !bottleneck) {
+    if (!fullName || !workEmail || !bottleneck) {
       return NextResponse.json(
-        { error: "Name, email, and bottleneck are required." },
+        { error: "Please fill in your name, email, and biggest bottleneck." },
         { status: 400 }
       );
     }
@@ -47,28 +65,24 @@ export async function POST(request: Request) {
     const { data, error } = await supabase
       .from("demo_requests")
       .insert({
-        name,
-        email,
-        role: String(body.role || "Founder / Executive").trim(),
-        preferred_slot: String(body.preferredSlot || "Tomorrow, 11:00 AM").trim(),
+        full_name: fullName,
+        work_email: workEmail,
+        role,
         bottleneck,
+        preferred_slot: preferredSlot,
         status: "New",
       })
       .select("*")
       .single();
 
     if (error || !data) {
-      return NextResponse.json(
-        { error: error?.message || "Failed to save demo request." },
-        { status: 500 }
-      );
+      console.error("[API /api/demos POST]", error?.message || "No row returned");
+      return NextResponse.json({ error: PUBLIC_FORM_ERROR }, { status: 500 });
     }
 
     return NextResponse.json({ demo: mapDemoRow(data) }, { status: 201 });
-  } catch {
-    return NextResponse.json(
-      { error: "Failed to save demo request." },
-      { status: 500 }
-    );
+  } catch (err) {
+    console.error("[API /api/demos POST]", err);
+    return NextResponse.json({ error: PUBLIC_FORM_ERROR }, { status: 500 });
   }
 }

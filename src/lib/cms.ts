@@ -39,37 +39,74 @@ interface BlogRow {
 
 interface DemoRow {
   id: string;
-  name: string;
-  email: string;
-  role: string;
-  preferred_slot: string;
-  bottleneck: string;
-  status: DemoRequest["status"];
   created_at: string;
+  full_name: string;
+  work_email: string;
+  role: string;
+  bottleneck: string;
+  preferred_slot: string;
+  status: DemoRequest["status"];
+}
+
+export const PUBLIC_FORM_ERROR =
+  "Something went wrong. Please email info@getmendlyai.com.";
+
+export function getMissingServerEnvVars(): string[] {
+  const missing: string[] = [];
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+    missing.push("NEXT_PUBLIC_SUPABASE_URL");
+  }
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    missing.push("SUPABASE_SERVICE_ROLE_KEY");
+  }
+  return missing;
 }
 
 export function isSupabaseConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      (process.env.SUPABASE_SERVICE_ROLE_KEY ||
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
-  );
+  const missing = getMissingServerEnvVars();
+  if (missing.length > 0) {
+    console.error(
+      `[Supabase] Missing required server environment variable(s): ${missing.join(", ")}`
+    );
+    return false;
+  }
+  return true;
 }
 
 export function getSupabaseServer(): SupabaseClient {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  if (!url || !key) {
-    throw new Error(
-      "Supabase environment variables are missing. Add NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY."
+  const missing = getMissingServerEnvVars();
+  if (missing.length > 0) {
+    console.error(
+      `[Supabase] Missing required server environment variable(s): ${missing.join(", ")}`
     );
+    throw new Error(`Missing server env var(s): ${missing.join(", ")}`);
   }
 
-  return createClient(url, key, {
-    auth: { persistSession: false },
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL as string,
+    process.env.SUPABASE_SERVICE_ROLE_KEY as string,
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+    }
+  );
+}
+
+export function getSupabasePublic(): SupabaseClient | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!url || !anonKey) {
+    const missing: string[] = [];
+    if (!url) missing.push("NEXT_PUBLIC_SUPABASE_URL");
+    if (!anonKey) missing.push("NEXT_PUBLIC_SUPABASE_ANON_KEY");
+    console.error(
+      `[Supabase] Missing public environment variable(s): ${missing.join(", ")}`
+    );
+    return null;
+  }
+
+  return createClient(url, anonKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
   });
 }
 
@@ -100,8 +137,8 @@ export function mapBlogRow(row: BlogRow): BlogPost {
 export function mapDemoRow(row: DemoRow): DemoRequest {
   return {
     id: row.id,
-    name: row.name,
-    email: row.email,
+    name: row.full_name,
+    email: row.work_email,
     role: row.role,
     preferredSlot: row.preferred_slot,
     bottleneck: row.bottleneck,
@@ -111,28 +148,32 @@ export function mapDemoRow(row: DemoRow): DemoRequest {
 }
 
 export async function getPublishedBlogs(): Promise<BlogPost[]> {
-  if (!isSupabaseConfigured()) return [];
+  const supabase = getSupabasePublic();
+  if (!supabase) return [];
 
   try {
-    const supabase = getSupabaseServer();
     const { data, error } = await supabase
       .from("blogs")
       .select("*")
       .eq("published", true)
       .order("created_at", { ascending: false });
 
-    if (error || !data) return [];
+    if (error || !data) {
+      if (error) console.error("[Supabase] Failed to fetch blogs:", error.message);
+      return [];
+    }
     return (data as BlogRow[]).map(mapBlogRow);
-  } catch {
+  } catch (err) {
+    console.error("[Supabase] Unexpected error fetching blogs:", err);
     return [];
   }
 }
 
 export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined> {
-  if (!isSupabaseConfigured()) return undefined;
+  const supabase = getSupabasePublic();
+  if (!supabase) return undefined;
 
   try {
-    const supabase = getSupabaseServer();
     const { data, error } = await supabase
       .from("blogs")
       .select("*")

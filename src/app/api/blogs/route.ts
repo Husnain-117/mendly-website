@@ -4,13 +4,16 @@ import {
   isSupabaseConfigured,
   mapBlogRow,
   slugify,
+  PUBLIC_FORM_ERROR,
 } from "@/lib/cms";
 
 export async function GET(request: Request) {
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
-      { error: "Supabase is not configured in .env.local", blogs: [] },
-      { status: 500 }
+      
+{ error: PUBLIC_FORM_ERROR, blogs: [] }
+
+    
     );
   }
 
@@ -38,8 +41,10 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   if (!isSupabaseConfigured()) {
     return NextResponse.json(
-      { error: "Supabase is not configured in .env.local" },
-      { status: 500 }
+      
+{ error: PUBLIC_FORM_ERROR }
+
+    
     );
   }
 

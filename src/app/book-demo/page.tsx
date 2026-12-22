@@ -18,6 +18,7 @@ const DEMO_FAQS = [
 
 export default function BookDemoPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [confirmedSlot, setConfirmedSlot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [selectedDay, setSelectedDay] = useState("Tomorrow, 11:00 AM");
@@ -37,22 +38,33 @@ export default function BookDemoPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          email,
+          full_name: name,
+          work_email: email,
           role,
-          preferredSlot: selectedDay,
+          preferred_slot: selectedDay,
           bottleneck,
         }),
       });
 
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        setErrorMsg(data.error || "Could not submit. Please try again.");
+        if (res.status === 400) {
+          const data = await res.json().catch(() => ({}));
+          setErrorMsg(
+            data.error || "Something went wrong. Please email info@getmendlyai.com."
+          );
+        } else {
+          setErrorMsg("Something went wrong. Please email info@getmendlyai.com.");
+        }
       } else {
+        setConfirmedSlot(selectedDay);
+        setName("");
+        setEmail("");
+        setRole("Founder / Executive");
+        setBottleneck("");
         setSubmitted(true);
       }
     } catch {
-      setErrorMsg("Network error. Please try again.");
+      setErrorMsg("Something went wrong. Please email info@getmendlyai.com.");
     } finally {
       setSubmitting(false);
     }
@@ -164,8 +176,8 @@ export default function BookDemoPage() {
                   Demo Request Received
                 </h2>
                 <p className="mt-2 text-sm text-mendly-muted">
-                  Selected slot: <strong>{selectedDay}</strong>. We will confirm
-                  your 20-minute working session shortly.
+                  Selected slot: <strong>{confirmedSlot || selectedDay}</strong>.
+                  We will confirm your 20-minute working session shortly.
                 </p>
                 <a
                   href={SITE_INFO.bookingUrl}
