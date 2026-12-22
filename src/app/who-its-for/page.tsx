@@ -1,4 +1,4 @@
-import { AUDIENCES, PRIMARY_CTA, SECONDARY_CTA } from "@/data/mendly";
+﻿import { AUDIENCES, PRIMARY_CTA, SECONDARY_CTA } from "@/data/mendly";
 import MotionHero from "@/components/motion/MotionHero";
 import MotionReveal from "@/components/motion/MotionReveal";
 import {
@@ -10,7 +10,7 @@ import {
 export default function WhoItsForPage() {
   return (
     <div>
-      {/* 1. DARK GREEN — MotionHero */}
+      {/* 1. DARK GREEN, MotionHero */}
       <MotionHero
         badge="Who It’s For"
         titleWords={[
@@ -21,18 +21,18 @@ export default function WhoItsForPage() {
           "rely",
           "on",
           "thoughtful",
-          "outbound—not",
+          "outbound, not",
           "mass",
           "spam.",
         ]}
-        highlightWords={["thoughtful", "outbound—not"]}
+        highlightWords={["thoughtful", "outbound, not"]}
         subtitle="Designed for founders, sales leaders, BD teams, agencies, consultants, and service providers using LinkedIn and multi-channel outreach."
         primaryCta={PRIMARY_CTA}
         secondaryCta={SECONDARY_CTA}
         marqueeItems={AUDIENCES.map((a) => a.role)}
       />
 
-      {/* 2. CREAM — 6 Teams Interactive Auto-Advancing Tabs */}
+      {/* 2. CREAM, 6 Teams Interactive Auto-Advancing Tabs */}
       <section className="bg-hero-cream py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mb-10 max-w-3xl">
@@ -48,7 +48,7 @@ export default function WhoItsForPage() {
         </div>
       </section>
 
-      {/* 3. WHITE — Orbit Diagram of Tools */}
+      {/* 3. WHITE, Orbit Diagram of Tools */}
       <section className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mb-12 max-w-3xl">
@@ -64,7 +64,7 @@ export default function WhoItsForPage() {
         </div>
       </section>
 
-      {/* 4. DARK GREEN — Quality & Human Control Band */}
+      {/* 4. DARK GREEN, Quality & Human Control Band */}
       <section className="bg-hero-pine py-20 text-hero-cream lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <HumanControlBand />

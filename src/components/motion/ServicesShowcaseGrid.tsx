@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
@@ -80,7 +80,7 @@ export default function ServicesShowcaseGrid() {
           </h2>
           <p className="mt-4 text-base text-mendly-muted md:text-lg">
             Every Mendly service connects research, qualification, human-reviewed
-            messaging, and CRM follow-through—one focused workflow at a time.
+            messaging, and CRM follow-through, one focused workflow at a time.
           </p>
         </div>
 

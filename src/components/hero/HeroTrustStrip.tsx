@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 /**
- * Hero Trust Strip — moved verbatim from the standalone below-hero marquee band
+ * Hero Trust Strip, moved verbatim from the standalone below-hero marquee band
  * into the bottom edge of the hero section.
  *
  * Exact existing items, order, and wording preserved.

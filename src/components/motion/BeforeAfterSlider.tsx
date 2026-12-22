@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef, useState } from "react";
 import { GripVertical, CheckCircle2, XCircle } from "lucide-react";
@@ -139,7 +139,7 @@ export default function BeforeAfterSlider() {
           </div>
         </div>
 
-        {/* Controls Bar — fully contained inside page width */}
+        {/* Controls Bar, fully contained inside page width */}
         <div className="mt-5 flex w-full flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
             <button

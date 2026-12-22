@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { PRIMARY_CTA, SECONDARY_CTA, SITE_INFO } from "@/data/mendly";
 import MotionHero from "@/components/motion/MotionHero";
 import MotionReveal from "@/components/motion/MotionReveal";
@@ -16,7 +16,7 @@ import {
 export default function AboutPage() {
   return (
     <div>
-      {/* 1. DARK GREEN — MotionHero (No repeated headline below hero) */}
+      {/* 1. DARK GREEN, MotionHero (No repeated headline below hero) */}
       <MotionHero
         badge="Research-First • Human-Reviewed Outbound"
         titleWords={[
@@ -32,7 +32,7 @@ export default function AboutPage() {
           "AI.",
         ]}
         highlightWords={["mend", "it"]}
-        subtitle="Mendly turns public prospect context, company details, and recent activity into structured research briefs and human-reviewed outreach—so your team starts genuine business conversations instead of sending generic cold blasts."
+        subtitle="Mendly turns public prospect context, company details, and recent activity into structured research briefs and human-reviewed outreach, so your team starts genuine business conversations instead of sending generic cold blasts."
         primaryCta={PRIMARY_CTA}
         secondaryCta={SECONDARY_CTA}
         marqueeItems={[
@@ -43,7 +43,7 @@ export default function AboutPage() {
         ]}
       />
 
-      {/* 2. WHITE — 6 Problems as Flip Cards */}
+      {/* 2. WHITE, 6 Problems as Flip Cards */}
       <section className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mb-12 max-w-2xl">
@@ -62,7 +62,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. CREAM — 6 Products as Bento Grid with Mini Animations */}
+      {/* 3. CREAM, 6 Products as Bento Grid with Mini Animations */}
       <section className="bg-hero-cream py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -94,7 +94,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. MINT — 6 Steps as Scroll-Drawing Timeline */}
+      {/* 4. MINT, 6 Steps as Scroll-Drawing Timeline */}
       <section className="bg-mendly-mint py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mb-12 max-w-3xl">
@@ -110,7 +110,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. DARK GREEN — 8 Services as Auto-Sliding Carousel */}
+      {/* 5. DARK GREEN, 8 Services as Auto-Sliding Carousel */}
       <section className="bg-hero-pine py-20 text-hero-cream lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mb-12 max-w-2xl">
@@ -131,7 +131,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 6. WHITE — Audiences as Interactive Tabs */}
+      {/* 6. WHITE, Audiences as Interactive Tabs */}
       <section className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mb-10 max-w-3xl">
@@ -147,7 +147,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 7. MINT — 5 Principles as a Slider like Home */}
+      {/* 7. MINT, 5 Principles as a Slider like Home */}
       <section className="bg-mendly-mint py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mx-auto mb-10 max-w-3xl text-center">

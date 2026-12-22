@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 /**
  * ============================================================================
- * DEFAULT CURTAIN REVEAL SETTINGS — Adjust strength of the scroll transition
+ * DEFAULT CURTAIN REVEAL SETTINGS, Adjust strength of the scroll transition
  * ============================================================================
  */
 export const STICKY_REVEAL_DEFAULTS = {

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { CheckCircle2, Calendar, Mail, ExternalLink } from "lucide-react";
@@ -12,7 +12,7 @@ const DEMO_FAQS = [
   },
   {
     q: "What if we are not sure which Mendly plan fits?",
-    a: "We recommend the smallest practical starting point based on your current bottleneck—Launch, Growth, Studio, or custom.",
+    a: "We recommend the smallest practical starting point based on your current bottleneck, Launch, Growth, Studio, or custom.",
   },
 ];
 
@@ -71,7 +71,7 @@ export default function BookDemoPage() {
           <p className="mt-4 max-w-2xl text-lg text-mendly-muted">
             A 20-minute working conversation for teams across Saudi Arabia,
             UAE, the Middle East, and the UK. Describe where enquiries are
-            missed, outreach stalls, or manual tasks repeat—and see Mendly on
+            missed, outreach stalls, or manual tasks repeat, and see Mendly on
             your own workflow.
           </p>
         </div>

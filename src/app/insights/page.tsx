@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -92,7 +92,7 @@ export default function InsightsPage() {
 
           <div className="card-3d mt-14 rounded-2xl bg-mendly-mint p-8">
             <p className="text-xs font-bold uppercase text-mendly-green">
-              Start Here — Evergreen Step-by-Step Guide
+              Start Here, Evergreen Step-by-Step Guide
             </p>
             <h3 className="mt-2 font-serif text-2xl font-bold">
               New to research-led outbound? Start with our 6-step workflow.

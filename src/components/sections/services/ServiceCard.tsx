@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRef } from "react";
 import Link from "next/link";
@@ -134,7 +134,7 @@ export default function ServiceCard({
         ref={cardRef}
         href={`/services/${slug}`}
         onMouseMove={handleMouseMove}
-        aria-label={`${title} — learn more about service ${number}`}
+        aria-label={`${title}, learn more about service ${number}`}
         className={`group relative flex h-full w-full flex-col overflow-hidden rounded-[24px] p-7 transition-[transform,box-shadow,border-color] duration-250 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mendly-gold focus-visible:ring-offset-2 sm:p-8 ${
           isDark
             ? "border border-white/10 bg-[#123628] text-[#FAF7F0] shadow-[0_14px_36px_-12px_rgba(10,30,22,0.42)] hover:border-mendly-gold/45 hover:shadow-[0_22px_48px_-14px_rgba(10,30,22,0.52)]"

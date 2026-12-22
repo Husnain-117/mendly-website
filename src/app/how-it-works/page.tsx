@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
@@ -26,7 +26,7 @@ export default function HowItWorksPage() {
 
   return (
     <div>
-      {/* 1. DARK GREEN — Hero + Marquee */}
+      {/* 1. DARK GREEN, Hero + Marquee */}
       <MotionHero
         badge="Methodology & Process"
         titleWords={[
@@ -49,7 +49,7 @@ export default function HowItWorksPage() {
         marqueeItems={HOW_IT_WORKS_STEPS.map((s) => `${s.step} • ${s.title}`)}
       />
 
-      {/* 2. CREAM — 6-Step Pinned Scroll Story */}
+      {/* 2. CREAM, 6-Step Pinned Scroll Story */}
       <section id="six-steps" className="bg-hero-cream py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mb-12 max-w-3xl">
@@ -65,7 +65,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* 3. DARK GREEN — Human Review Banner with Animated Shield */}
+      {/* 3. DARK GREEN, Human Review Banner with Animated Shield */}
       <section className="bg-hero-pine py-16 text-white">
         <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 sm:px-6 lg:px-8 md:flex-row md:items-center">
           <div className="relative flex h-20 w-20 shrink-0 items-center justify-center">
@@ -97,7 +97,7 @@ export default function HowItWorksPage() {
               Human-Reviewed Outreach Standard
             </h2>
             <p className="mt-2 text-sm text-hero-mint/85 md:text-base">
-              AI supports research, scoring, and drafting—while people keep
+              AI supports research, scoring, and drafting, while people keep
               judgment, relationships, fact-checking, and final approval. Nothing
               customer-facing goes out blindly.
             </p>
@@ -105,7 +105,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* 4. WHITE — Draggable Before vs. After Comparison Slider */}
+      {/* 4. WHITE, Draggable Before vs. After Comparison Slider */}
       <section className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <MotionReveal className="mb-10 max-w-2xl">
@@ -125,7 +125,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      {/* 5. MINT — Animated FAQ Accordion + CTA */}
+      {/* 5. MINT, Animated FAQ Accordion + CTA */}
       <section className="bg-mendly-mint py-20 lg:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <MotionReveal>

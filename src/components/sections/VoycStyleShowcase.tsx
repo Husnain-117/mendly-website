@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -38,9 +38,9 @@ const SPLIT_STEPS = [
   {
     tag: "03 • HUMAN REVIEW",
     title: "AI drafts. People stay in charge.",
-    desc: "Every outreach opener and follow-up is reviewed and approved by a human—protecting your reputation across LinkedIn and email.",
+    desc: "Every outreach opener and follow-up is reviewed and approved by a human, protecting your reputation across LinkedIn and email.",
     previewLabel: "Human Approval Checkpoint",
-    previewValue: "“Noticed your Riyadh expansion—how are you handling after-hours inquiries?”",
+    previewValue: "“Noticed your Riyadh expansion, how are you handling after-hours inquiries?”",
     previewBadge: "Approved to Send",
   },
 ];
@@ -282,13 +282,13 @@ const STACK_PANELS = [
   {
     bg: "bg-mendly-cream",
     title: "Working smarter on every batch",
-    desc: "Public profiles, company activity, and scoring criteria flow straight into one organized research brief—eliminating hours of manual tab switching.",
+    desc: "Public profiles, company activity, and scoring criteria flow straight into one organized research brief, eliminating hours of manual tab switching.",
     badge: "Research Engine",
   },
   {
     bg: "bg-mendly-mint",
     title: "Full pipeline visibility",
-    desc: "Track every connection, human-approved opener, reply theme, and follow-up schedule in one place—so warm opportunities never go cold.",
+    desc: "Track every connection, human-approved opener, reply theme, and follow-up schedule in one place, so warm opportunities never go cold.",
     badge: "Sales Tracker & Insights",
   },
 ];

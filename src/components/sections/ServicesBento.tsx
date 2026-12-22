@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
@@ -64,7 +64,7 @@ export default function ServicesBento() {
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-[1.6] text-mendly-muted lg:text-[17px]">
             Serving teams across Saudi Arabia, UAE, the wider Middle East, and
-            the UK—our 8 services connect research, CRM pipelines, booking
+            the UK, our 8 services connect research, CRM pipelines, booking
             calendars, and conversation intelligence.
           </p>
         </motion.div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import {
   PRIMARY_CTA,
@@ -28,7 +28,7 @@ const PRODUCT_FAQS = [
 export default function ProductsPage() {
   return (
     <div>
-      {/* 6 Products — Slide-Over-Slide Stacking */}
+      {/* 6 Products, Slide-Over-Slide Stacking */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-3xl text-center">
@@ -99,7 +99,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* How Products Work Together — Scroll Motion Cards */}
+      {/* How Products Work Together, Scroll Motion Cards */}
       <section className="bg-mendly-mint py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-serif text-3xl font-bold">
@@ -121,7 +121,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Pricing Plans — Slide-Over-Slide Stacking */}
+      {/* Pricing Plans, Slide-Over-Slide Stacking */}
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-12 max-w-3xl text-center">

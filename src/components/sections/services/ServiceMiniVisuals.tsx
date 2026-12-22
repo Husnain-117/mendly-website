@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 
@@ -41,7 +41,7 @@ export default function ServiceMiniVisual({
           },
         };
 
-  // 01 — Dark card: Profile card with highlighted lines & scanning bar
+  // 01, Dark card: Profile card with highlighted lines & scanning bar
   if (slug === "ai-prospect-research") {
     return (
       <div
@@ -85,7 +85,7 @@ export default function ServiceMiniVisual({
     );
   }
 
-  // 06 — Light card: Mini calendar/batch grid with gold-highlighted cells
+  // 06, Light card: Mini calendar/batch grid with gold-highlighted cells
   if (slug === "campaign-planning") {
     const activeCells = new Set([1, 4, 6, 9, 10, 14]);
     return (
@@ -125,7 +125,7 @@ export default function ServiceMiniVisual({
     );
   }
 
-  // 07 — Light card: Three connected nodes with flowing dotted line
+  // 07, Light card: Three connected nodes with flowing dotted line
   if (slug === "sales-workflow-design") {
     return (
       <div
@@ -185,7 +185,7 @@ export default function ServiceMiniVisual({
     );
   }
 
-  // 08 — Light card: Small waveform + message bubbles
+  // 08, Light card: Small waveform + message bubbles
   return (
     <div
       aria-hidden="true"

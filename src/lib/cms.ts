@@ -48,23 +48,6 @@ interface DemoRow {
   created_at: string;
 }
 
-const FALLBACK_BLOGS: BlogPost[] = [
-  {
-    id: "fallback-1",
-    slug: "ai-workflow-guide-from-raw-profile-to-reviewed-opener",
-    title: "AI Workflow Guide: From Raw Profile to Reviewed Opener",
-    category: "AI Workflows",
-    readTime: "5 min read",
-    author: "Husnain Akram",
-    date: "2026-04-10",
-    published: true,
-    summary:
-      "How AI extracts verified public context, scores lead fit, and prepares a consultative draft while keeping a human in full control.",
-    content:
-      "Most outbound teams fail not because they lack tools, but because they skip research.\n\nWhen reps rush straight into sending templates, prospects immediately spot the lack of context. Mendly solves this by breaking outbound into research, qualification, and human-reviewed drafting.",
-  },
-];
-
 export function isSupabaseConfigured(): boolean {
   return Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -81,7 +64,7 @@ export function getSupabaseServer(): SupabaseClient {
 
   if (!url || !key) {
     throw new Error(
-      "Supabase environment variables are missing. Add NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to .env.local."
+      "Supabase environment variables are missing. Add NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY."
     );
   }
 
@@ -128,7 +111,7 @@ export function mapDemoRow(row: DemoRow): DemoRequest {
 }
 
 export async function getPublishedBlogs(): Promise<BlogPost[]> {
-  if (!isSupabaseConfigured()) return FALLBACK_BLOGS;
+  if (!isSupabaseConfigured()) return [];
 
   try {
     const supabase = getSupabaseServer();
@@ -138,17 +121,15 @@ export async function getPublishedBlogs(): Promise<BlogPost[]> {
       .eq("published", true)
       .order("created_at", { ascending: false });
 
-    if (error || !data) return FALLBACK_BLOGS;
+    if (error || !data) return [];
     return (data as BlogRow[]).map(mapBlogRow);
   } catch {
-    return FALLBACK_BLOGS;
+    return [];
   }
 }
 
 export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined> {
-  if (!isSupabaseConfigured()) {
-    return FALLBACK_BLOGS.find((b) => b.slug === slug);
-  }
+  if (!isSupabaseConfigured()) return undefined;
 
   try {
     const supabase = getSupabaseServer();

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PRIMARY_CTA } from "@/data/mendly";
 import StickyCardStack from "@/components/ui/StickyCardStack";
@@ -26,7 +26,7 @@ const SAMPLE_WORKFLOWS = [
     workflow:
       "Multi-platform prospect enrichment with language models, personalized follow-up drafts, and multi-language UI.",
     outcome:
-      "Demonstrates real engineering depth—custom portals, AI voice CRMs, and multi-tenant booking systems.",
+      "Demonstrates real engineering depth, custom portals, AI voice CRMs, and multi-tenant booking systems.",
   },
 ];
 

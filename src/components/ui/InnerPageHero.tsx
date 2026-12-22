@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -21,7 +21,7 @@ const ROUTE_META: Record<string, HeroMeta> = {
     titleBefore: "Six focused tools to",
     highlight: "turn research",
     titleAfter: "into pipeline.",
-    subtitle: "Every Mendly product supports one cohesive, human-reviewed outbound system—from scoring to analytics.",
+    subtitle: "Every Mendly product supports one cohesive, human-reviewed outbound system, from scoring to analytics.",
   },
   "/services": {
     badge: "Services & Solutions",
@@ -42,7 +42,7 @@ const ROUTE_META: Record<string, HeroMeta> = {
     titleBefore: "Fix the",
     highlight: "bottlenecks",
     titleAfter: "leaking your pipeline.",
-    subtitle: "Most businesses do not have a technology problem—they have an outbound and follow-up bottleneck.",
+    subtitle: "Most businesses do not have a technology problem, they have an outbound and follow-up bottleneck.",
   },
   "/who-its-for": {
     badge: "Who It’s For",
@@ -98,7 +98,7 @@ const ROUTE_META: Record<string, HeroMeta> = {
     titleBefore: "Tell us your biggest",
     highlight: "bottleneck",
     titleAfter: "in 20 minutes.",
-    subtitle: "No slides and no sales script—just a focused working conversation on your workflow.",
+    subtitle: "No slides and no sales script, just a focused working conversation on your workflow.",
   },
   "/login": {
     badge: "Client Workspace",

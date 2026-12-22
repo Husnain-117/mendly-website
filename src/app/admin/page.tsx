@@ -22,7 +22,7 @@ import { SITE_INFO } from "@/data/mendly";
 
 const CATEGORIES = ["AI Workflows", "Outbound Strategy", "Operations & CRM"];
 
-export default function AdminPage() {
+export default  function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -241,6 +241,9 @@ export default function AdminPage() {
                 </button>
               </div>
             </div>
+            <div className="rounded-2xl border border-mendly-green/15 bg-white p-8 text-center text-sm text-mendly-muted">
+                  No blog posts yet. Add your first post using the form.
+                </div>
 
             {showForgot && (
               <div className="rounded-xl border border-mendly-green/15 bg-mendly-mint/70 p-4 text-xs leading-relaxed text-mendly-ink">
@@ -292,6 +295,7 @@ export default function AdminPage() {
 
   const publishedCount = blogs.filter((b) => b.published).length;
   const newDemosCount = demos.filter((d) => d.status === "New").length;
+ 
 
   return (
     <section className="py-12 md:py-16">

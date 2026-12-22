@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -121,7 +121,7 @@ function StackingProblemCard({
           {displayNum}
         </span>
 
-        {/* 3-Column Content — balanced spacing & readable 16px body text */}
+        {/* 3-Column Content, balanced spacing & readable 16px body text */}
         <div className="relative z-10 grid items-start gap-6 lg:grid-cols-3 lg:gap-10">
           {/* Left: Problem label + title */}
           <div>
@@ -161,7 +161,7 @@ function StackingProblemCard({
           </div>
         </div>
 
-        {/* Footer Row — 1px hairline, progress indicator & dots left, compact CTA right */}
+        {/* Footer Row, 1px hairline, progress indicator & dots left, compact CTA right */}
         <div className="relative z-10 mt-6 flex flex-col gap-4 border-t border-[#14352A]/[0.08] pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <span className="text-xs font-semibold tabular-nums text-mendly-muted">
@@ -251,7 +251,7 @@ export default function ProblemsSlideshow() {
       aria-labelledby="problems-heading"
       className="relative z-10 pt-24 pb-20 lg:pt-28 lg:pb-0"
     >
-      {/* Centered Heading Block — no button, no bottom divider */}
+      {/* Centered Heading Block, no button, no bottom divider */}
       <div className="mx-auto max-w-[880px] px-4 text-center sm:px-6 lg:px-8">
         <p className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
           Problems We Solve
@@ -269,7 +269,7 @@ export default function ProblemsSlideshow() {
         </p>
       </div>
 
-      {/* Stacking Cards Container — 100svh bottom runway lets the next section rise over stuck last card */}
+      {/* Stacking Cards Container, 100svh bottom runway lets the next section rise over stuck last card */}
       <div
         ref={stackRef}
         className="mx-auto mt-12 flex max-w-6xl flex-col gap-10 px-4 sm:px-6 lg:px-8 lg:pb-[100svh]"

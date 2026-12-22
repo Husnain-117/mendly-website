@@ -1,4 +1,4 @@
-export const PRIMARY_CTA = {
+﻿export const PRIMARY_CTA = {
   label: "Book a Demo",
   href: "/book-demo",
 };
@@ -348,7 +348,7 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: "04",
     title: "Create a personalized message",
-    desc: "Prepare a research-based, problem-discovery opening draft — reviewed and approved by a human.",
+    desc: "Prepare a research-based, problem-discovery opening draft, reviewed and approved by a human.",
     tool: "Outreach Assistant",
   },
   {

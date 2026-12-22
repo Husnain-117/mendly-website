@@ -1,4 +1,4 @@
-import { CORE_SERVICES, PRIMARY_CTA } from "@/data/mendly";
+﻿import { CORE_SERVICES, PRIMARY_CTA } from "@/data/mendly";
 import MotionHero from "@/components/motion/MotionHero";
 import ServicesInteractivePanel from "@/components/motion/ServicesInteractivePanel";
 import ServicesShowcaseGrid from "@/components/motion/ServicesShowcaseGrid";
@@ -23,7 +23,7 @@ const SERVICE_FAQS = [
 export default function ServicesPage() {
   return (
     <div>
-      {/* HERO — Dark Green with word-by-word reveal, gold underline & marquee */}
+      {/* HERO, Dark Green with word-by-word reveal, gold underline & marquee */}
       <MotionHero
         badge="Services & Solutions"
         titleWords={[
@@ -56,7 +56,7 @@ export default function ServicesPage() {
             </h2>
             <p className="mt-4 text-base text-mendly-muted md:text-lg">
               Problem before product. Connected systems built around your
-              workflow—with humans firmly in control.
+              workflow, with humans firmly in control.
             </p>
           </MotionReveal>
 

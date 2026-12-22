@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
@@ -107,10 +107,10 @@ export default function HeroSection() {
         />
       </div>
 
-      {/* Main Hero Content — aligned identically to Navbar via .site-container */}
+      {/* Main Hero Content, aligned identically to Navbar via .site-container */}
       <div className="flex flex-1 items-center">
         <div className="site-container grid items-center gap-y-10 py-12 sm:py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-x-16 lg:py-16">
-          {/* Left: Editorial Copy & CTAs — flush to container left edge */}
+          {/* Left: Editorial Copy & CTAs, flush to container left edge */}
           <div className="flex flex-col items-start justify-self-start text-left">
             <h1
               className="hero-fade-up-1 max-w-[680px] font-serif font-semibold tracking-[-0.024em] text-[#FAF7F0]"
@@ -128,7 +128,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="hero-fade-up-2 mt-6 max-w-[540px] text-[16px] leading-[1.62] text-[#E4F0E7]/82 sm:text-[17.5px]">
-              We find where time, leads, or follow-through are leaking—and build
+              We find where time, leads, or follow-through are leaking, and build
               the right AI, automation, or software fix.
             </p>
 
@@ -150,7 +150,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right: Trimmed Transparent 3D Clay Illustration — visible right edge flush with container */}
+          {/* Right: Trimmed Transparent 3D Clay Illustration, visible right edge flush with container */}
           <div className="flex w-full items-center justify-center lg:justify-end lg:justify-self-end">
             <Image
               src="/images/hero-clay-trimmed.png"

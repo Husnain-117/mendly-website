@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -104,7 +104,7 @@ export default function OutreachToolkitSection() {
       />
 
       <div className="site-container relative">
-        {/* 1. Section Introduction — split left copy / right links on desktop */}
+        {/* 1. Section Introduction, split left copy / right links on desktop */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           animate={reveal ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
@@ -211,9 +211,7 @@ export default function OutreachToolkitSection() {
                         >
                           {item.number}
                         </span>
-                        <span aria-hidden="true" className="text-[#A9C9B1]">
-                          —
-                        </span>
+                        <span aria-hidden="true" className="text-[#A9C9B1]">, </span>
                         <span
                           className={
                             isSelected ? "text-[#12352A]" : "text-[#1F4D3A]"

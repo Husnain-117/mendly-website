@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -33,7 +33,7 @@ const THREE_STEPS = [
     num: "03",
     label: "Human Review",
     title: "AI drafts. People stay in charge.",
-    desc: "Your team verifies every research fact, approves the exact wording, and sends manually—protecting trust on LinkedIn and email.",
+    desc: "Your team verifies every research fact, approves the exact wording, and sends manually, protecting trust on LinkedIn and email.",
     serviceIndices: [2],
   },
 ];

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 import { Check, MessageSquareText, Search } from "lucide-react";
@@ -25,7 +25,7 @@ export default function ToolkitMiniVisual({
 }: ToolkitMiniVisualProps) {
   const animateLoop = isInView && !reducedMotion;
 
-  // 01 — Prospect Research Engine: structured brief + gentle magnifying-glass scan
+  // 01, Prospect Research Engine: structured brief + gentle magnifying-glass scan
   if (stageIndex === 0) {
     return (
       <div
@@ -76,7 +76,7 @@ export default function ToolkitMiniVisual({
     );
   }
 
-  // 02 — Outreach Assistant: editable-looking draft preview (no auto-send cue)
+  // 02, Outreach Assistant: editable-looking draft preview (no auto-send cue)
   if (stageIndex === 1) {
     return (
       <div
@@ -125,7 +125,7 @@ export default function ToolkitMiniVisual({
     );
   }
 
-  // 03 — Lead Qualification Scorecard: clean criteria checklist (no scores/%)
+  // 03, Lead Qualification Scorecard: clean criteria checklist (no scores/%)
   if (stageIndex === 2) {
     const rows = [
       { width: "w-16", checked: true, accent: false },
@@ -193,7 +193,7 @@ export default function ToolkitMiniVisual({
     );
   }
 
-  // 04 — Campaign Builder: organized prospect batches connected to follow-up sequence
+  // 04, Campaign Builder: organized prospect batches connected to follow-up sequence
   if (stageIndex === 3) {
     return (
       <div
@@ -291,7 +291,7 @@ export default function ToolkitMiniVisual({
     );
   }
 
-  // 05 — Sales Tracker: compact 3-column pipeline schematic (no figures)
+  // 05, Sales Tracker: compact 3-column pipeline schematic (no figures)
   if (stageIndex === 4) {
     return (
       <div
@@ -349,7 +349,7 @@ export default function ToolkitMiniVisual({
     );
   }
 
-  // 06 — Insight Reports: clean abstract comparison bars + smooth trend curve
+  // 06, Insight Reports: clean abstract comparison bars + smooth trend curve
   const bars = [
     { h: 24, tone: "bg-[#A9C9B1]/70" },
     { h: 36, tone: "bg-[#A9C9B1]" },
