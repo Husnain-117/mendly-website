@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import FirstTimeLoader from "@/components/ui/FirstTimeLoader";
+import MendlyMotion from "@/components/motion/MendlyMotion";
 import InnerPageShell from "@/components/ui/InnerPageShell";
 import ScrollProgressBar from "@/components/motion/ScrollProgressBar";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
@@ -42,6 +43,9 @@ export default function RootLayout({
           <Suspense fallback={null}>
             <Navbar />
           </Suspense>
+          <Suspense fallback={null}>
+         <MendlyMotion />
+       </Suspense>
           <Suspense fallback={<main className="min-h-screen">{children}</main>}>
             <InnerPageShell>{children}</InnerPageShell>
           </Suspense>

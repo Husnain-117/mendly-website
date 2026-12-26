@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { AUDIENCES, PRIMARY_CTA } from "@/data/mendly";
 import MagneticButton from "@/components/motion/MagneticButton";
@@ -16,7 +16,9 @@ const ALL_TOOLS = [
   "CRM & Booking Workflows",
 ];
 
-/* 1. 6 Teams Interactive Tabs (Auto-Advance + Staggered Bottleneck -> Fit -> Tool Chips) */
+const AUTO_ADVANCE_MS = 4500;
+
+/* 1. 6 Teams Interactive Tabs (Floating Wave + Sliding Pill + Progress Bar + Slide Transition) */
 export function WhoItsForTabs() {
   const reduced = useReducedMotion();
   const [activeIdx, setActiveIdx] = useState(0);
@@ -26,7 +28,7 @@ export function WhoItsForTabs() {
     if (reduced || paused) return;
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % AUDIENCES.length);
-    }, 4500);
+    }, AUTO_ADVANCE_MS);
     return () => clearInterval(timer);
   }, [reduced, paused]);
 
@@ -37,110 +39,145 @@ export function WhoItsForTabs() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Tab Pills */}
-      <div className="flex flex-wrap gap-2">
+      {/* Animated Floating Tab Pills */}
+      <div className="flex flex-wrap gap-2.5 py-2">
         {AUDIENCES.map((a, idx) => {
           const isActive = idx === activeIdx;
           return (
-            <button
+            <motion.button
               key={a.role}
               type="button"
-              onClick={() => {
-                setActiveIdx(idx);
-                setPaused(true);
-              }}
+              onClick={() => setActiveIdx(idx)}
+              animate={
+                reduced
+                  ? undefined
+                  : { y: isActive ? -5 : [0, -4, 0] }
+              }
+              transition={
+                isActive
+                  ? { type: "spring", stiffness: 320, damping: 22 }
+                  : {
+                      duration: 3.2,
+                      delay: idx * 0.25,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }
+              }
+              whileHover={reduced ? undefined : { y: -6, scale: 1.03 }}
+              whileTap={reduced ? undefined : { scale: 0.97 }}
               className={`relative rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
                 isActive
-                  ? "border-hero-pine text-hero-cream"
+                  ? "border-mendly-gold/60 text-hero-cream shadow-md"
                   : "border-mendly-green/15 bg-white text-mendly-green hover:border-mendly-gold"
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="who-its-for-pill"
-                  transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 26 }}
                   className="absolute inset-0 rounded-xl bg-hero-pine"
                 />
               )}
+
               <span className="relative z-10">{a.role}</span>
-            </button>
+
+              {/* Animated gold progress bar inside active pill */}
+              {isActive && !reduced && (
+                <motion.span
+                  key={`progress-${activeIdx}-${paused}`}
+                  aria-hidden="true"
+                  initial={{ scaleX: paused ? 1 : 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{
+                    duration: paused ? 0 : AUTO_ADVANCE_MS / 1000,
+                    ease: "linear",
+                  }}
+                  className="absolute bottom-1 left-3 right-3 z-10 h-0.5 origin-left rounded-full bg-mendly-gold"
+                />
+              )}
+            </motion.button>
           );
         })}
       </div>
 
-      {/* Animated Content Card */}
-      <motion.div
-        key={active.role}
-        initial={reduced ? false : { opacity: 0.85, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-8 grid gap-6 rounded-3xl border border-mendly-green/15 bg-white p-7 shadow-sm sm:p-10 lg:grid-cols-3"
-      >
-        {/* Step 1: Bottleneck */}
-        <motion.div
-          initial={reduced ? false : { opacity: 0.8, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: reduced ? 0 : 0.05 }}
-        >
-          <span className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
-            01 • {active.role} Bottleneck
-          </span>
-          <h3 className="mt-2 font-serif text-2xl font-bold text-mendly-green">
-            {active.role}
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-mendly-muted">
-            {active.pain}
-          </p>
-        </motion.div>
+      {/* Smooth Sliding Content Card */}
+      <div className="mt-8">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.role}
+            initial={reduced ? false : { opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={reduced ? undefined : { opacity: 0, x: -24 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="grid gap-6 rounded-3xl border border-mendly-green/15 bg-white p-7 shadow-sm sm:p-10 lg:grid-cols-3"
+          >
+            {/* Step 1: Bottleneck */}
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: reduced ? 0 : 0.05 }}
+            >
+              <span className="text-xs font-bold uppercase tracking-widest text-mendly-gold">
+                01 • {active.role} Bottleneck
+              </span>
+              <h3 className="mt-2 font-serif text-2xl font-bold text-mendly-green">
+                {active.role}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-mendly-muted">
+                {active.pain}
+              </p>
+            </motion.div>
 
-        {/* Step 2: How Mendly Fits */}
-        <motion.div
-          initial={reduced ? false : { opacity: 0.8, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: reduced ? 0 : 0.16 }}
-          className="rounded-2xl bg-mendly-mint p-6"
-        >
-          <span className="text-xs font-bold uppercase tracking-widest text-mendly-green">
-            02 • How Mendly Fits
-          </span>
-          <p className="mt-3 text-sm leading-relaxed text-mendly-ink">
-            {active.fit}
-          </p>
-        </motion.div>
+            {/* Step 2: How Mendly Fits */}
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: reduced ? 0 : 0.14 }}
+              className="rounded-2xl bg-mendly-mint p-6"
+            >
+              <span className="text-xs font-bold uppercase tracking-widest text-mendly-green">
+                02 • How Mendly Fits
+              </span>
+              <p className="mt-3 text-sm leading-relaxed text-mendly-ink">
+                {active.fit}
+              </p>
+            </motion.div>
 
-        {/* Step 3: Supporting Tool Chips Popping In */}
-        <motion.div
-          initial={reduced ? false : { opacity: 0.8, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: reduced ? 0 : 0.26 }}
-        >
-          <span className="text-xs font-bold uppercase tracking-widest text-mendly-muted">
-            03 • Supporting Tools
-          </span>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {active.tools.map((tool, i) => (
-              <motion.span
-                key={tool}
-                initial={reduced ? false : { opacity: 0.7, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                  duration: 0.28,
-                  delay: reduced ? 0 : 0.3 + i * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="rounded-lg border border-mendly-green/15 bg-hero-cream px-3 py-1.5 text-xs font-semibold text-mendly-green shadow-2xs"
-              >
-                {tool}
-              </motion.span>
-            ))}
-          </div>
-          <div className="mt-6">
-            <MagneticButton href={PRIMARY_CTA.href} variant="green">
-              {PRIMARY_CTA.label}
-            </MagneticButton>
-          </div>
-        </motion.div>
-      </motion.div>
+            {/* Step 3: Supporting Tool Chips */}
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: reduced ? 0 : 0.22 }}
+            >
+              <span className="text-xs font-bold uppercase tracking-widest text-mendly-muted">
+                03 • Supporting Tools
+              </span>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {active.tools.map((tool, i) => (
+                  <motion.span
+                    key={tool}
+                    initial={reduced ? false : { opacity: 0, scale: 0.88 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{
+                      duration: 0.28,
+                      delay: reduced ? 0 : 0.26 + i * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="rounded-lg border border-mendly-green/15 bg-hero-cream px-3 py-1.5 text-xs font-semibold text-mendly-green shadow-2xs"
+                  >
+                    {tool}
+                  </motion.span>
+                ))}
+              </div>
+              <div className="mt-6">
+                <MagneticButton href={PRIMARY_CTA.href} variant="green">
+                  {PRIMARY_CTA.label}
+                </MagneticButton>
+              </div>
+            </motion.div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

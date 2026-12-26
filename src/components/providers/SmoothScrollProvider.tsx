@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /** Set to false to disable Lenis smooth scrolling globally. */
 export const ENABLE_SMOOTH_SCROLL = true;
@@ -33,9 +35,12 @@ export default function SmoothScrollProvider({
   useEffect(() => {
     if (!ENABLE_SMOOTH_SCROLL || reducedMotion) return;
 
-    const lenis = new Lenis(LENIS_OPTIONS);
-    let rafId = 0;
+    gsap.registerPlugin(ScrollTrigger);
 
+    const lenis = new Lenis(LENIS_OPTIONS);
+    lenis.on("scroll", ScrollTrigger.update);
+
+    let rafId = 0;
     const raf = (time: number) => {
       lenis.raf(time);
       rafId = requestAnimationFrame(raf);
@@ -44,6 +49,7 @@ export default function SmoothScrollProvider({
 
     return () => {
       cancelAnimationFrame(rafId);
+      lenis.off("scroll", ScrollTrigger.update);
       lenis.destroy();
     };
   }, [reducedMotion]);

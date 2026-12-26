@@ -34,6 +34,8 @@ export default function MotionCard3D({
   return (
     <div
       ref={cardRef}
+      
+      data-tilt-managed="true"
       onPointerMove={handleMove}
       onPointerLeave={reset}
       style={{
